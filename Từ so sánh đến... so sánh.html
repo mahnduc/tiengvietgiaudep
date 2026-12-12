@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" style="--doc-font: &quot;Literata&quot;, Georgia, &quot;Times New Roman&quot;, serif; --doc-size: 19px;"><head><meta charset="utf-8"><title>Từ so sánh đến... so sánh</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,800;1,400;1,800&amp;display=swap"><style id="docview-style">
+  :where(.doc) { box-sizing: border-box; width: var(--page-width, 100%); max-width: 100%; margin-inline: auto;
+    min-height: var(--page-min, min(60vh, 28rem)); font-family: var(--doc-font, Georgia, serif); font-weight: 400; line-height: 1.7;
+    font-kerning: normal; font-variant-ligatures: common-ligatures; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased; orphans: 2; widows: 2;
+    padding: var(--page-top, 20mm) min(var(--page-right, 20mm), 6vw) var(--page-bottom, 20mm) min(var(--page-left, 20mm), 6vw); }
+  .doc p { margin: 0; }
+  .doc p[data-label]::before { content: attr(data-label) " "; font-size: var(--prefix-size);
+    font-weight: var(--prefix-weight); font-style: var(--prefix-style); text-transform: var(--prefix-case); text-decoration: var(--prefix-deco, none);
+    color: var(--prefix-color, inherit); }
+  .doc p[data-label][data-label-break]::before { content: attr(data-label); display: block; }
+  .doc p:has(> br:only-child), .doc p[data-label-break] { line-height: 1.3; }
+  .doc p[data-break] { break-before: page; }
+  @media print {
+    .doc p[data-break] { padding-top: 0 !important; margin-top: 0 !important; }
+    .doc-breakmark { display: none; }
+  }
+  .doc p[data-deco]::after { content: attr(data-deco); font-size: var(--deco-size, 1em); font-weight: var(--deco-weight, 400);
+    font-style: normal; text-indent: 0; text-transform: none; white-space: pre; }
+  .doc p[data-deco-pos="start"] { position: relative; }
+  .doc p[data-deco-pos="start"]::after { position: absolute; top: 0; left: var(--deco-margin, 0px); }
+  .doc p[data-deco-pos="end"]::after { margin-left: var(--deco-gap, .4em); }
+  .doc p[data-deco-icon]::after { content: ""; display: inline-block; width: var(--deco-size, 1em); height: var(--deco-size, 1em);
+    vertical-align: -.15em; margin-left: var(--deco-gap, .4em); text-indent: 0; background-color: currentColor;
+    -webkit-mask: var(--deco-icon) center / contain no-repeat; mask: var(--deco-icon) center / contain no-repeat; }
+  .doc p[data-deco-icon][data-deco-pos="start"] { position: relative; }
+  .doc p[data-deco-icon][data-deco-pos="start"]::after { position: absolute; left: var(--deco-margin, 0px);
+    top: calc(var(--deco-size, 1em) * .315); margin-left: 0; vertical-align: baseline; }
+  .doc p[data-trail]:not([data-deco]):not([data-deco-icon])::after { content: ""; display: inline-block; width: 0; margin-left: calc(var(--trail, 0px) * -1); }
+  .doc p[data-centered] { text-align: center !important; text-indent: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .doc p[data-poem] { width: fit-content; min-width: 2ch; max-width: var(--poem-max, 100%); margin-left: auto !important; margin-right: auto !important; text-indent: 0 !important; }
+  .doc p[data-centered][data-drop]::first-letter { float: none; }
+  .doc p[data-cap-first]::first-letter { text-transform: uppercase; }
+  .doc p[data-cap]::first-letter { font-size: var(--cap-size); }
+  .doc p[data-cap][data-drop]::first-letter { float: left; line-height: 1; padding-right: .12em; }
+  .doc ::selection { background: color-mix(in srgb, var(--con, #4a90d9) 45%, transparent); }
+  .doc [data-nid]:not([data-flat]) { border-bottom: 1px dotted currentColor; }
+  .doc [data-link] { color: var(--link, #2b6cb0); }
+  .doc a[data-link] { cursor: pointer; }
+  .doc [data-link].ctrl-open, .ctrl-down .doc [data-link] { cursor: pointer; }
+  .doc [data-nid][data-sign-icon][data-n]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: 1px;
+    background-color: currentColor; -webkit-mask: var(--note-icon) center / contain no-repeat; mask: var(--note-icon) center / contain no-repeat; }
+  .doc [data-nid][data-n]::after { content: attr(data-n); font-size: .65em; font-weight: 700; line-height: 0;
+    vertical-align: super; margin-left: 1px; font-style: normal; color: inherit; user-select: none; }
+  :where(.doc-foot, .doc-pagefoot) { box-sizing: border-box; width: var(--page-width, 100%); max-width: 100%; margin: var(--note-space, 12px) auto 0;
+    padding: 0 min(var(--page-right, 20mm), 6vw) 1rem min(var(--page-left, 20mm), 6vw); font-family: var(--doc-font, inherit);
+    font-size: var(--note-size, 14px); font-weight: var(--note-weight, 400); font-style: var(--note-style, normal);
+    text-decoration: var(--note-deco, none); color: var(--note-color, inherit); line-height: var(--note-line, 1.5);
+    text-transform: var(--note-case, none); }
+  :where(.doc-foot, .doc-pagefoot)::before { content: ""; display: block; width: var(--note-sep-w, 100%); margin-bottom: .5rem;
+    border-top: var(--note-sep-border, 1px solid color-mix(in srgb, var(--text) 25%, transparent)); }
+  .doc-foot[hidden] { display: none; }
+  .doc-pagenotes { position: absolute; z-index: 1; height: 0; pointer-events: none; }
+  .doc-pagenotes > .doc-pagefoot { position: absolute; left: 0; width: 100%; margin: 0; padding-bottom: 0; pointer-events: auto; }
+  .doc-pagenotes > .doc-breakmark { position: absolute; left: 0; width: 100%; height: 0; border-top: 1px dashed color-mix(in srgb, var(--text) 40%, transparent); }
+  .doc-breakmark::after { content: "Ngắt trang"; position: absolute; right: .5rem; top: 0; transform: translateY(-50%); padding: 0 .375rem;
+    background: var(--card, var(--bg)); font: 11px/1.4 system-ui, sans-serif; color: var(--muted); }
+  .doc-pagefoot[data-probe] { top: 0; visibility: hidden; pointer-events: none; }
+  .note-item { display: flex; align-items: flex-start; gap: .25rem; margin-top: var(--note-gap, 2px); }
+  .note-item:first-child { margin-top: 0; }
+  .note-no { flex: none; min-width: var(--note-mark-width, 24px); padding: 0; border: 0; background: none; color: var(--note-mark-color, inherit);
+    font: inherit; font-weight: var(--note-mark-weight, 700); font-style: var(--note-mark-style, inherit); font-size: var(--note-mark-size, inherit);
+    text-decoration: var(--note-mark-deco, none); text-align: left; cursor: pointer; }
+  .note-glyph { display: inline-block; width: 1em; height: 1em; vertical-align: middle; background-color: currentColor; }
+  .note-body { min-width: 0; flex: 1; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit;
+    text-align: var(--note-align, left); overflow-wrap: break-word; }
+  .note-body, .note-text { white-space: pre-wrap; }
+  .note-text { border-radius: 3px; outline: none; }
+  .note-text[contenteditable="true"] { cursor: text; min-width: 1ch; }
+  .note-text[contenteditable="true"]:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+  .note-text[contenteditable="true"]:focus { background: color-mix(in srgb, var(--text) 10%, transparent); box-shadow: 0 0 0 1px var(--hl, currentColor); }
+  .note-words[title] { cursor: pointer; }
+  .note-words { font-weight: var(--note-words-weight, 700); font-style: var(--note-words-style, inherit); text-decoration: var(--note-words-deco, inherit);
+    color: var(--note-words-color, inherit); display: var(--note-words-display, inline); }
+  .note-no:focus-visible, .note-body:focus-visible { outline: 2px solid var(--hl, currentColor); }
+  </style><style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { color-scheme: light dark; --bg: #f6f3ee; --card: #fcfaf7; --text: #2a2926; --muted: #6a645b; --line: #e0dacf; --con: #2c6b88; --hl: #f7e9b5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #181a1d; --card: #22252a; --text: #f2efe8; --muted: #bdbab1; --line: #3d424a; --con: #a6d6ec; --hl: #5a4e2c; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #181a1d; --card: #22252a; --text: #f2efe8; --muted: #bdbab1; --line: #3d424a; --con: #a6d6ec; --hl: #5a4e2c; }
+:root[data-theme="light"] { color-scheme: light; }
+html, body { margin: 0; -ms-overflow-style: none; scrollbar-width: none; }
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
+body { min-height: 100vh; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--doc-font, Georgia, serif); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.shell { width: 100%; max-width: 100%; margin-inline: auto; display: flex; flex-direction: column; padding-bottom: 1.5rem; }
+.main { display: flex; flex-direction: column; }
+.toc-head { margin: 0; padding: 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.toc-list { display: flex; flex-direction: column; }
+.toc-item { display: block; width: 100%; padding: .1rem .5rem; border: 0; border-radius: .5rem; background: transparent; text-align: left; font-family: var(--doc-font, Georgia, serif); font-size: .95rem;
+  line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-item[data-level="1"] { font-size: 1rem; }
+.toc-item[data-level="2"] { font-size: .92rem; }
+.toc-item[data-level="3"] { font-size: .85rem; color: var(--muted); }
+.toc-item:focus-visible { outline: 2px solid var(--hl); }
+.toc-item:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.toc-empty { padding: 0 .5rem; font-size: .75rem; color: var(--muted); }
+.rt-doc { background: transparent; border-radius: 0; font-size: var(--doc-size, 19px); white-space: pre-wrap; overflow-wrap: break-word; }
+.rt-doc p[data-hide] { display: none; }
+.doc [data-link] { cursor: pointer; }
+
+html { scroll-padding-top: 1rem; }
+.fab, .sheet-btn { display: flex; flex: none; align-items: center; justify-content: center; padding: 0; border: 0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.fab { position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + .375rem); right: calc(env(safe-area-inset-right, 0px) + .375rem);
+  width: 2.5rem; height: 2.5rem; border-radius: 999px; background: transparent;
+  color: var(--muted); opacity: .6; transition: opacity .15s, color .15s; }
+.fab:hover, .fab:focus-visible, .fab[aria-expanded="true"] { opacity: 1; color: var(--text); }
+.fab svg { width: 1.125rem; height: 1.125rem; }
+.sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .4); }
+.sheet[hidden] { display: none; }
+.sheet-box { display: flex; flex-direction: column; width: 100%; max-width: 26rem; max-height: 80vh; max-height: 80dvh; overflow: hidden;
+  padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom, 0px)); border-radius: 1rem 1rem 0 0; background: var(--card); color: var(--text); }
+.sheet-head { display: flex; flex: none; align-items: center; gap: .125rem; }
+.sheet-title { min-width: 0; flex: 1; display: flex; flex-direction: column; padding: 0 .375rem; }
+.sheet-title strong, .sheet-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-title strong { font-family: var(--doc-font, Georgia, serif); font-size: 1rem; line-height: 1.3; }
+.sheet-title span { font-size: .75rem; line-height: 1.3; color: var(--muted); }
+.sheet-btn { width: 2.25rem; height: 2.25rem; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.sheet-btn:hover { color: var(--text); }
+.sheet-btn svg { width: 1.125rem; height: 1.125rem; }
+.fab:focus-visible, .sheet-btn:focus-visible { outline: 2px solid var(--hl); }
+.sheet .toc-head { flex: none; padding: .125rem .5rem; }
+.sheet .toc-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.sheet .toc-item { flex: none; min-height: 1.75rem; max-width: 100%; }
+@media (min-width: 640px) {
+  .sheet { align-items: flex-start; justify-content: flex-end; padding: .5rem; background: transparent; }
+  .sheet-box { border-radius: 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+}
+@media (max-width: 640px) {
+  /* Tài liệu có phân trang giữ nguyên lề như editor; chỉ bản đọc liền mạch mới chừa chỗ cho nút nổi. */
+  .rt-doc:not([data-paged]) { padding: calc(3rem + env(safe-area-inset-top, 0px)) 1rem 2.5rem; }
+  .doc-foot { padding-inline: 1rem; }
+}
+</style></head><body><section class="shell"><button class="fab" type="button" title="Menu: mục lục" aria-label="Mở menu" aria-expanded="false" aria-haspopup="dialog" data-menu=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></button><div class="sheet" hidden=""><div class="sheet-box" role="dialog" aria-label="Mục lục"><div class="sheet-head"><div class="sheet-title"><strong title="Từ so sánh đến... so sánh">Từ so sánh đến... so sánh</strong><span>Lê Xuân Mậu</span></div><button class="sheet-btn" type="button" data-toggle-theme=""></button><button class="sheet-btn" type="button" title="Đóng" aria-label="Đóng" data-close=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><p class="toc-head">Mục lục</p><nav class="toc-list"><button class="toc-item" type="button" data-target="h-0" data-level="1" title="Từ so sánh trong nhận thức" style="padding-left:0.5rem;text-transform:none;font-weight:400;font-style:italic;font-size:15px">Từ so sánh trong nhận thức</button><button class="toc-item" type="button" data-target="h-1" data-level="1" title="Đến so sánh tu từ" style="padding-left:0.5rem;text-transform:none;font-weight:400;font-style:italic;font-size:15px">Đến so sánh tu từ</button><button class="toc-item" type="button" data-target="h-2" data-level="1" title="Và so sánh văn chương" style="padding-left:0.5rem;text-transform:none;font-weight:400;font-style:italic;font-size:15px">Và so sánh văn chương</button></nav></div></div><div class="main" style="--page-width: 210mm; --page-min: 100vh; --page-top: 15mm; --page-bottom: 20mm; --page-left: 20mm; --page-right: 20mm; --note-size: 12px; --note-line: 1.28; --note-gap: 2px; --note-space: 12px; --note-mark-weight: 400; --note-mark-width: 24px; --note-words-display: none;"><div class="rt-doc doc" data-paged=""><p data-heading="1" data-break="1" data-img-bottom="classic" style="text-align: right; margin-top: 20px; margin-bottom: 8px; line-height: 1.3;"><span style="font-weight: 800; font-size: 30px;">Từ so sánh</span><br><span style="font-weight: 800; font-size: 30px;">đến... so sánh</span></p><p style="text-align: right; margin-bottom: 30px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 14px;">Vẻ đẹp ngôn ngữ vẻ đẹp văn chương </span><br><span style="font-style: italic; font-size: 14px;">Lê Xuân Mậu</span></p><p data-heading="1" style="margin-top: 20px; margin-bottom: 8px;" id="h-0"><span style="font-weight: 800; font-size: 16px;">Từ so sánh trong nhận thức</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">1. Hầu như ai cũng công nhận rằng so sánh là một </span><span style="font-style: italic; font-size: 16px;">thao tác tư duy</span><span style="font-size: 16px;">. Đó là thao tác đem sự vật này đối chiếu với sự vật khác để thấy sự tương đồng và khác biệt giữa chúng. Từ đó ai cũng khẳng định giá trị nhận thức của so sánh.</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">2. Từ hoạt động nhận thức, con người diễn đạt kết quả của nó bằng ngôn ngữ. Sự diễn đạt này có thể chỉ là những lời mộc mạc cốt sao "lời đạt ý", không hề có sự chau truốt - một đặc điểm của ngôn ngữ có giá trị biểu cảm mà tu từ học coi là đối tượng nghiên cứu. Vì vậy, có người nói đã nói rất đúng về những kiểu câu đó. Đó là các câu so sánh (có dùng từ so sánh) kiểu như:</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Em tôi giống mẹ.</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Nó học giỏi hơn tôi.</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Tôi không chăm bằng cô.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Ta không nên coi đó là hình thức so sánh tu từ. Rõ ràng đây chỉ là những câu diễn đạt sự so sánh bình thường không hề có dấu vết gì của cấu trúc so sánh tu từ. Những lời đó có thể có sự trau chuốt nhưng không phải là trau chuốt theo xu hướng vận dụng các biện pháp tu từ. Đến đây xin có một gợi ý nhỏ. Nếu so sánh tu từ hướng tới sự khám phá bản chất của đối tượng thông qua sự so sánh với đối tượng khác dễ nhận thức hơn thì hẳn là người ta hướng đến "định tính" hơn là "định lượng". Do đó cái </span><span style="font-style: italic; font-size: 16px;">như, tựa, giống</span><span style="font-size: 16px;"> là cái tương đồng về định tính. Còn </span><span style="font-style: italic; font-size: 16px;">bằng, hơn, kém</span><span style="font-size: 16px;"> là so sánh về định lượng. Sự so sánh này dường như không cần thiết "hình tượng hóa", ít ra không khó nhận thức lắm!  Phải chăng đó là "cơ sở lý luận" để có thể không chấp nhận những hình thức "tu từ so sánh" mà một số tác giả đề xuất cho so sánh bằng, hơn, kém (ngoài lý do cấu trúc đã nói).</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Cũng như vậy, mỗi hình thức tu từ đều có những đặc điểm riêng có thể phân biệt. Và cũng không thể lẫn lộn giữa các hình thức được coi là tu từ với những cách dùng giống như thế nhưng chưa đạt các tiêu chuẩn ở biện pháp tu từ ấy. Cái ẩn dụ từ vựng mũi thuyền không được coi là tu từ vì sắc thái biểu cảm không còn nữa. Cũng như vậy, không coi là có biện pháp tu từ nhân hóa trong những lời mộc mạc sau đây của lão Hạc:</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Thì ra cậu Vàng cậu ấy ăn khỏe hơn cả tôi ông giáo ạ... Mà cho cậu ấy ăn ít thì cậu gầy đi, bán hụt tiền, có phải hoài không? Bây giờ cậu ấy béo trùng trục, mua đắt, người ta cũng thích... </span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Cứ gán ghép biện pháp tu từ nhân hóa vào đây thì phụ công Nam Cao quá. Ông đã công phu khi chép lại những lời mộc mạc và có phần còn lủng củng nữa của con người "vô học" ấy. Đâu có gì trau chuốt văn học mà bảo là có biện pháp tu từ sang trọng kia! Rất khó mà đồng tình với nhà nghiên cứu khi ông cho những câu sau là có so sánh tu từ.</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Kiều càng sắc sảo mặn mà</span><br><span style="font-style: italic; font-size: 16px;">So bề tài sắc lại la phần hơn</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Cả dân tộc khóc Người thương mình nhất</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">3. Không phân biệt được so sánh với tư cách là một thao tác tư duy và so sánh với tư cách là một thao tác tu từ, người ta bắt trẻ ghi nhớ về biện pháp tu từ so sánh như sau:</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">So sánh là đối chiếu sự vật, sự việc này với sự vật, sự việc khác có nét tương đồng để làm tăng sức gợi hình gợi cảm cho sự diễn đạt!</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Quả thật, rất nên làm như ông Cao Xuân Hạo đề nghị: đặt tên cho biện pháp so sánh tu từ là tỷ dụ. Như thế vừa tránh được sự nhầm lẫn như trên vừa có được tính hệ thống trong thuật ngữ.</span></p><p data-heading="1" data-break="1" data-img-bottom="classic" style="margin-top: 20px; margin-bottom: 8px;" id="h-1"><span style="font-weight: 800; font-size: 16px;">Đến so sánh tu từ</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">1. Như đã nói ở trên, có rất nhiều câu diễn đạt sự so sánh nhưng khi được đề lên thành một biện pháp tu từ thì sự so sánh đã đạt đến một hình thức ổn định và có một giá trị nội dung nhất định (sắc thái biểu cảm, tính hình tượng, giá trị nhận thức...)</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">2. Nói về hình thức, có thể quan niệm một cấu trúc đơn giản A x B hay một cấu trúc đầy đủ hơn gồm 4 yếu tố: Yếu tố được so sánh - yếu tố phương diện so sánh - yếu tố từ so sánh - yếu tố so sánh. Đã là một cấu trúc có tính mô hình thì cũng vẫn có thể "gia giảm" thiếu yếu tố phương tiện so sánh,  yếu tố từ so sánh... Nhưng lượng đổi có thể dẫn đến chất đổi. Đến một lúc nào đó không còn được coi là chính nó nữa (so sánh) mà đã chuyển hóa thành thứ khác: ẩn dụ hoặc tổ hợp ẩn dụ. Đó là lúc thiếu đi yếu tố so sánh.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Cũng có tác giả công nhận mô hình cấu trúc ấy nhưng lý giải xem ra lại có phần thiếu rõ ràng nếu không nói là... sai.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Thí dụ:</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Gái (Cái so sánh) có chồng (Cơ sở so sánh) như (Từ so sánh) gông đeo cổ (Cái được so sánh)</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Không biết cái gông đeo cổ có chồng  hay không để mà lấy cái đó làm cơ sở so sánh với cô gái? Thật ra cần phải hiểu cái được so sánh (chứ không phải cái so sánh) la </span><span style="font-style: italic; font-size: 16px;">gái có chồng; </span><span style="font-size: 16px;">phương diện so sánh (hay cơ sở so sánh) là sự ràng buộc, sự mất tự do; và cái so sánh (không phải được so sánh) là (người có) gông đeo cổ.</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">3</span><span style="font-size: 16px;">. Cái khó và cái hay của so sánh là ở sự phát hiện mối tương đồng giữa hai đối tượng trong phương diện nào đó, ở cơ sở nào đó. Trong nhiều trường hợp sự tương đồng quá phong phú người ta lược bỏ yếu tố phương diện so sánh này đi. "Trẻ em như búp trên cành" là thế. "Miệng cười như thể hoa ngâu" cũng là thế. Sự lược bỏ ấy để ngỏ khả năng khám phá cho người đọc, người nghe và nói như Nguyễn Thế Lịch "không phải là để làm một phép tính trừ là mà lại là thực hiện một phép tính nhân". Phép nhân đó thực hiện được là nhờ sự phát hiện nhiều phương diện có thể so sánh và sự lược bỏ có thể thể là chủ động của người nói.</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">4.  Về yếu tố quan hệ so sánh, mọi người đều thống nhất nêu rõ các phụ tố như, tựa , giống,... Nhưng do sự phân biệt không rành mạch yêu cầu của so sánh tu từ mà còn có những điểm chưa thật thống  nhất, rất cần được xác định lại. Không kể đến sự so sánh hơn, kém đã nói, ngay từ như chưa hẳn là không có sự ngộ nhận.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Khó mà nói được các câu dưới đây là biện pháp tu từ so sánh:</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Những ngọn có gãy rạp y như có nhát dao vừa lia qua.</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Có chiếc lá nhẹ nhàng khoan khoái đùa bỡn, múa may với làn gió thoảng như thầm bảo rằng sự đẹp của vạn vật chỉ ở hiện tại.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Làm sao để thiết lập các câu trên mô hình so sánh với các yếu tố cần có! Có lẽ phải nghĩ đến một cách lý giải khác về yếu tố </span><span style="font-style: italic; font-size: 16px;">như</span><span style="font-size: 16px;"> này : đó là từ biểu thị sự </span><span style="font-style: italic; font-size: 16px;">phán đoán phỏng chừng. Như </span><span style="font-size: 16px;">ở đây phải hiểu là "hình như", "dường như"...</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Rất dễ lầm quan hệ so sánh trong câu thơ của Nguyễn Bình vì cái chữ </span><span style="font-style: italic; font-size: 16px;">như</span><span style="font-size: 16px;"> này:</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Nàng như cũng có nỗi buồn giống tôi.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Và rất lạ là cái câu thơ có chữ như này của Trần Đăng Khoa đã làm phiền nhà nghiên cứu tu từ xếp vào loại so sánh tu từ:</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Tiếng rời rất mỏng như là rơi nghiêng.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span data-nid="98f3e05a-efd1-44a9-a8bf-c5cc1d9b002e" data-note="Nói cho phải thì so sánh tu từ nêu sự tương đồng thì cũng là một phần &quot;phán đoán&quot;. Nhưng không phải phỏng đoán về cái là roi nghiêng (nguyên nhân). Và thực tế có những câu có thể lý giải theo hai hướng.
+Hoa như môi nghiêng xuống cỏ như chờ.
+Có thể là 2 so sánh:
+(Hoa) nghiêng xuống cỏ như (môi) chờ (phỏng đoán)
+Hướng trên có phần không thỏa đáng lắm." data-note-rich="[[&quot;Nói cho phải thì so sánh tu từ nêu sự tương đồng thì cũng là một phần \&quot;phán đoán\&quot;. Nhưng không phải phỏng đoán về cái là roi nghiêng (nguyên nhân). Và thực tế có những câu có thể lý giải theo hai hướng.\n&quot;,&quot;&quot;,&quot;&quot;],[&quot; Hoa như môi nghiêng xuống cỏ như chờ.&quot;,&quot;i&quot;,&quot;&quot;],[&quot;\nCó thể là 2 so sánh:\n&quot;,&quot;&quot;,&quot;&quot;],[&quot; (Hoa) nghiêng xuống cỏ như (môi) chờ (phỏng đoán)\n&quot;,&quot;i&quot;,&quot;&quot;],[&quot;Hướng trên có phần không thỏa đáng lắm.&quot;,&quot;&quot;,&quot;&quot;]]" style="font-size: 16px;">Sự thực là tác giả chỉ đoán là nó rơi nghiêng vì tiếng rơi nghe mỏng quá!</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">5. Nói đến yếu tố quan hệ so sánh phải nói đến yếu tố là. Hầu như tất cả các tác giả đều nói nói đến cấu trúc so sánh tu từ A là B:</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Gió đông là chồng lúa chiêm</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Tâm hồn tôi là một buổi trưa hè</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Chúng chị là hòn đá tảng trên trời</span><br><span style="font-style: italic; font-size: 16px;">Chúng em là chuột nhắt cứ đòi lung lay.</span></p><p data-deco="–" data-deco-pos="start" data-cap-first="1" style="margin-bottom: 8px; line-height: 1.28; padding-left: min(45px, 30vw); --deco-size: 16px; --deco-weight: 400; --deco-margin: min(25px, 20vw);"><span style="font-style: italic; font-size: 16px;">Quê hương là chùm khế ngọt</span><br><span style="font-style: italic; font-size: 16px;">Cho con trèo hái mỗi ngày.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Có tác giả còn cẩn thận phân biệt </span><span style="font-style: italic; font-size: 16px;">là</span><span style="font-size: 16px;"> trong cấu trúc so sánh tu từ với cấu trúc phán đoán so sánh logic S là P. Ông nói trong so sánh tu từ, </span><span style="font-style: italic; font-size: 16px;">là </span><span style="font-size: 16px;">có thể thay thế </span><span style="font-style: italic; font-size: 16px;">như</span><span style="font-size: 16px;"> vào dễ dàng. Nhưng tất tiếc là trong đoạn thơ sau việc thay thế không dễ dàng chút nào (trừ dòng đầu tuy hơi gượng).</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Quê hương là chùm khế ngọt</span><br><span style="font-style: italic; font-size: 16px;">Cho con trèo hái mỗi ngày</span><br><span style="font-style: italic; font-size: 16px;">Quê hương là đường đi học</span><br><span style="font-style: italic; font-size: 16px;">Con về rợp bướm vàng bay</span><br><span style="font-style: italic; font-size: 16px;">Quê hương là con diều biếc</span><br><span style="font-style: italic; font-size: 16px;">Tuổi thơ con thả trên đồng</span><br><span style="font-style: italic; font-size: 16px;">Quê hương là con đò nhỏ</span><br><span style="font-style: italic; font-size: 16px;">Êm đềm như nước ven sông...</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Thay vào thì phương diện so sánh ở mỗi biện pháp so sánh này là gì?</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Trộm nghĩ cấu trúc "A là B" có một giá trị tu từ thật - mà lại đặc biệt nữa. Đó có thể là một biện pháp tu từ nhưng không phải so sánh tu từ. Nên chăng gọi là đồng nhất tu từ? Tất cả những cấu trúc "A là B" (hệ từ </span><span style="font-style: italic; font-size: 16px;">là</span><span style="font-size: 16px;"> có thể "ẩn") đều phản ánh một nhận thức và cảm xúc có chiều sâu. Người ta đồng nhất chứ không phải so sánh quê  hương với những thứ thân thương với người ta ở quê hương: chùm khế ngọt, con đường, con diều, con đò... Mà đã đồng nhất thì chả cần nói, chả thể nói đến phương diện giống nhau vì chỉ cần một bộ phận của quê hương đã đồng nhất được rồi. Đến sự đồng nhất lãnh tụ trong các dòng sau đây nữa:</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Bác ngồi đó lớn mênh mông</span><br><span style="font-style: italic; font-size: 16px;">Trời xanh biển rộng ruộng đồng núi non.</span><br><span style="font-style: italic; font-size: 16px;">Bác Hồ - cha của chúng con</span><br><span style="font-style: italic; font-size: 16px;">Hồn của muôn hồn...</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Coi là so sánh thì từ nhận thức đến cảm xúc có cái gì chưa tới, chưa sâu, chưa đạt tới sự hiện diện sâu sắc mà Tố Hữu đã đạt. Đồng nhất tu từ là sự phát hiện hai đối tượng như nhau hoặc  "lẫn vào nhau" khi nhận thức. Và đó không còn là quan hệ so sánh nữa. Ta phải tìm xem cái giá trị nhận thức cảm xúc trong quan hệ được diễn đạt ấy hơn là tìm sự giống nhau, khác nhau về mặt nào.</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">6. Có một cấu trúc mà nhiều người cũng quy ước vào hình thức so sánh tu từ. Đó là những câu như:</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Qua đình ngả nón trông đình</span><br><span style="font-style: italic; font-size: 16px;">Đình bao nhiêu ngói thương mình bấy nhiêu</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Vì thiếu vắng các yếu tố so sánh, hoặc khó khôi phục cấu trúc so sánh theo mô hình, người ta đã lý giải: dùng cặp từ hô ứng </span><span style="font-style: italic; font-size: 16px;">bao nhiêu - bấy nhiêu</span><span style="font-size: 16px;"> để so sánh. Đúng là với cặp từ hô ứng chỉ số lượng đó, cái ý so sánh cũng tương tự như diễn đạt: lòng thương mình (của tôi) nhiều như ngói đình. Chết cái là dùng "bao nhiêu - bấy nhiêu" thì ý so sánh kia lại gợi cảm thú vị hơn. Mà trau chuốt, mà có sắc thái biểu cảm như thế thì so sánh kiểu này đích thị phải là... tu từ. Suy như thế là đúng chỉ mỗi tội là nó không có mô hình cấu trúc của so sánh tu từ thì chẳng nên thì chẳng nên xếp nó vào biện pháp tu từ đó. Có đến ngàn vạn cách nói hay nhưng chỉ có thể tách ra được một số biện pháp tu từ thôi. Và không thể cứ có ý nghĩa so sánh là so sánh tu từ! Ngay như "mặt vuông chữ điền", "trẻ măng" cũng đã không còn được coi là so sánh tu từ nữa rồi (mặc dù vẫn có thể bảo từ </span><span style="font-style: italic; font-size: 16px;">như</span><span style="font-size: 16px;"> ẩn đi nhưng vẫn rất rõ). Trong khi đó, nhiều câu có cặp từ hô ứng này lại gợi ta nghĩ tới quan hệ đồng nhất:</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Ai ơi chớ bỏ ruộng hoang</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Bao nhiêu tấc đất (là) tấc vàng bấy nhiêu</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Phải chăng chỉ nên coi loại câu có cặp từ hô ứng này là kiểu câu có nội dung so sánh. Những câu như hai câu sau còn "so sánh kép" nữa mà vẫn không phải là so sánh tu từ.</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Gái thương chồng (như lúc) đang đông buổi chợ</span><br><span style="font-style: italic; font-size: 16px;">(Còn như/ còn hơn)</span><br><span style="font-style: italic; font-size: 16px;">Trai thương vợ (như cảnh) nắng quái chiều hôm.</span></p><p data-heading="1" data-break="1" data-img-bottom="classic" style="margin-top: 20px; margin-bottom: 8px;" id="h-2"><span style="font-weight: 800; font-size: 16px;">Và so sánh văn chương</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">1. Tu từ là cách nói chau truốt, có giá trị biểu cảm. Tuy là lĩnh vực nghiên cứu của Ngôn ngữ học nhưng chất liệu khai thác khác nó lại là ngôn ngữ văn học nên người ta dễ sa đà đi quá sâu vào lĩnh vực văn học mà quên mất điểm dừng. Phải chăng để giảng dạy rất nền dừng lại ở mô hình cấu trúc của các biện pháp tu từ (với khả năng giản lược có thể chấp nhận được như so sánh tu từ chẳng hạn). Có như thế người học mới nắm chắc và vận dụng được.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Trong văn chương, do nhu cầu thể hiện sáng tạo, các nhà văn nhà thơ phải có những "phá cách" - phá cách cả trong hình thức cấu trúc lẫn trong các định hướng nội dung. Nghiên cứu nó trong lĩnh vực văn chương thì thú vị nhưng không nên đi quá sâu trong giảng dạy ngôn ngữ, để làm rối loạn định hướng học tập.</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">2. Cái mô hình cấu trúc bốn yếu tố của so sanh tu từ vào văn chương không còn giữ đúng tôn tui "cái được so sánh - phương tiện so sánh - từ so sánh - cái so sánh" nữa. Không kể lược ẩn, việc đảo yếu cũng đáng quan tâm lắm. Như cái đảo "phương diện so sánh" ra sau ở câu này:</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Em như cây quế giữa rừng</span><br><span style="font-style: italic; font-size: 16px;">Thơm tho ai biết, ngát lừng ai hay.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Phải đảo vì phẩm chất cao quý đem ra so sánh mới là cái cần bộc lộ. Cũng như vậy, so với tằm với ong làm gì, cái đáng so là cái khác kia:</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Đôi ta như thể con tằm</span><br><span style="font-style: italic; font-size: 16px;">Cùng ăn một lá, cùng nằm một nong</span><br><span style="font-style: italic; font-size: 16px;">Đôi ta như thể con ong</span><br><span style="font-style: italic; font-size: 16px;">Con quấn con quít con trong con ngoài.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Ấy thế nhưng lúc không cần nói ra thì người ta lược đi cho người nghe tự hiểu!</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Những cấu trúc kiểu A - B1 B2... cũng vậy thôi. Nhu cầu thể hiện một cảm xúc ào ạt dâng trào đưa người ta đến chỗ phá cách, so với một "cái so sánh" không đủ nữa:</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Con gặp lại nhân dân như nai về suối cũ</span><br><span style="font-style: italic; font-size: 16px;">Cỏ đón giêng hai, chim én gặp mùa,</span><br><span style="font-style: italic; font-size: 16px;">Như đứa trẻ thơ đói lòng gặp sữa</span><br><span style="font-style: italic; font-size: 16px;">Chiếc nôi bỗng ngừng gặp cánh tay đưa</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Có trường hợp người ta cấu trúc so sánh rất lạ. Chẳng thấy "cái được so sánh" đâu cả!</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Chòng chành như nón không quai</span></p><p style="text-align: center; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Như thuyền không lái như ai không chồng.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Người ta so ba thứ "nón -  thuyền - ai" kia với cái gì nhỉ? "Chòng chành" chỉ là "phương diện so sánh" thôi! Đọc kỹ, thì ra "cái được so sánh" là "ai". Đảo lộn, tù mù thế là để trêu cợt nhau thôi. Mà thế mới dễ... ghét!</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">3. Về nội dung cũng vậy, đúng ra thì cái so sánh phải là cái cụ thể, quen thuộc dễ cảm nhận để từ chỗ tương đồng mà nhận thức được "cái cần so sánh".</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Nhưng các nhà thơ lại không chịu như thế. Họ đem cái trừu tượng ra so với cái cụ thể:</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Lá phong đỏ như mối tình đượm lửa</span><br><span style="font-style: italic; font-size: 16px;">Hoa cúc vàng như nỗi nhớ dây dưa</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">(Tế Hanh)</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Ngày dài như nỗi nhớ</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">(Xuân Quỳnh)</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Hoa như mua rơi rơi</span><br><span style="font-style: italic; font-size: 16px;">Cánh mỏng manh tan tác đỏ tươi</span><br><span style="font-style: italic; font-size: 16px;">Như máu ứa của một thời trai trẻ</span><br><span style="font-style: italic; font-size: 16px;">Hoa như mưa rơi rơi</span><br><span style="font-style: italic; font-size: 16px;">Như tháng ngày xưa ta dại khờ.</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">(Thanh Tùng)</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Cái nội dung so sánh ngược ấy chẳng qua là muốn hướng người ta nhận thức "cái trừu tượng" đọng ở trong "cái so sánh" kia. Thật ra đó mới la cái cần miêu tả, cần so sánh. Và như thế về "nguyên lý" vẫn không khác so sánh tu từ ở ca dao.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Những phá cách của văn chương như thế không hề làm thay đổi nội hàm của khái niệm so sánh tu từ. Nhưng nếu không đủ sức chiếm lĩnh nó thì dễ lúng túng hoang mang. Đó là điều rất nên chú ý.</span></p><p style="text-align: justify; margin-bottom: 8px; line-height: 1.28;"><span style="font-size: 16px;">4. Nói đến so sánh văn chương phải nói đến một điều mà nhiều khi sơ ý người ta hay quên. Đó là cách diễn đạt ở so sánh tu từ, cũng như ở các biện pháp tu từ khác, phản ánh quá trình vận động của tư duy hình tượng tác giả. Vì vậy, nó gắn với cái đích là sự phản ánh hình tượng chọn vẹn, cảm xúc trọng vẹn của tác giả trong tác phẩm. Và nó thống nhất với các so sánh tu từ khác, với hệ thống ngôn từ trong  văn bản. Trong bài thơ Hai lòng của Nguyễn Bính có hai hệ thống "cái so sánh" phù hợp với: Lòng em</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Lòng em như quán bán hàng</span><br><span style="font-style: italic; font-size: 16px;">Dừng chân cho khách qua đàng mà thôi</span><br><span style="font-style: italic; font-size: 16px;">Lòng anh như mảng bè trôi</span><br><span style="font-style: italic; font-size: 16px;">Chỉ về một bến, chỉ xuôi một thuyền</span><br><span style="font-style: italic; font-size: 16px;">Lòng anh như biển sóng cồn</span><br><span style="font-style: italic; font-size: 16px;">Chứa muôn con nước, ngàn con sông dài.</span><br><span style="font-style: italic; font-size: 16px;">Lòng em như chiếc lá khoai</span><br><span style="font-style: italic; font-size: 16px;">Đổ bao nhiêu nước ra ngoài bấy nhiêu</span><br><span style="font-style: italic; font-size: 16px;">Lòng anh như đóa hướng dương</span><br><span style="font-style: italic; font-size: 16px;">Trăm nghìn đổ lại một phương mặt trời</span><br><span style="font-style: italic; font-size: 16px;">Lòng em như cái con thoi</span><br><span style="font-style: italic; font-size: 16px;">Thay bao nhiêu suốt mà thoi vẫn lành.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Lòng em thì "lễnh loãng" quá, trong khi lòng anh thì ngược lại, hướng về em. Hai hệ thống trái ngược, phản ánh cái đau buồn của anh vì em không chịu một lòng với anh.</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Nói đến so sánh văn chương phải nói đến một điều mà nhiều khi sơ ý người ta hay quên. Đó là cách diễn đạt ở so sánh tu từ, cũng như ở các biện pháp tu từ khác, phản ánh quá trình vận động tư duy hình tượng tác giả.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Ở </span><span style="font-style: italic; font-size: 16px;">Chiều thu quê hương</span><span style="font-size: 16px;"> của Huy Cận dường như cũng có sự so sánh không thống nhất giữa hai "hệ thống". Nói về người thì ví vật với vật, nói với vật lại ví với người.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Người thì so sánh:</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Như cây sai, mẹ đứng giữa chòm con.</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">và cây thì so sánh:</span></p><p data-poem="1" style="--poem-max: 90%; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-style: italic; font-size: 16px;">Lá mía xanh nhung quạt vào mái rạ.</span><br><span style="font-style: italic; font-size: 16px;">Tiếng lao xao như ai ngả nón chào</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">C</span><span style="font-size: 16px;">ó sự "trái ngược" này là để nói sự thống nhất, hòa hợp giữa thiên nhiên và con người trong cuộc sống yên vui ở một đất nước đang hồi sinh sau hòa bình lập lại (1958).</span></p><p style="text-indent: 20px; text-align: justify; margin-top: 8px; margin-bottom: 8px; line-height: 1.28;" data-cap-first="1"><span style="font-size: 16px;">Cần phải nhắc lại điều này để thấy mỗi một hình ảnh hay được một biện pháp tu từ tạo dựng tốt bao giờ cũng có cái hồn của nó. Phân tích khoa học là để cảm nhận các đẹp có hồn ấy.</span></p></div><section class="nf-foot doc-foot" aria-label="Chú giải" hidden=""></section></div></section><script type="application/json" id="page-data">{"size":"a4","width":210,"top":15,"bottom":20,"left":20,"right":20,"noteSize":12,"notePlace":"page","noteBold":false,"noteItalic":false,"noteUnderline":false,"noteColor":null,"noteAlign":"left","noteLine":128,"noteGap":2,"noteSpace":12,"noteCaps":"","noteSep":"line","noteMark":"normal","noteMarkColor":null,"noteMarkItalic":false,"noteMarkUnderline":false,"noteMarkSize":0,"noteWidth":24,"noteWords":"none","noteWordsItalic":false,"noteWordsUnderline":false,"noteWordsColor":null,"dividers":true,"hideNumbers":false,"numberFrom":1,"numberStart":1,"hiddenNumbers":"","toc1Size":15,"toc1Bold":false,"toc1Italic":true,"toc1Underline":false,"toc1Caps":"","toc1Color":null,"toc1Left":0,"toc2Size":15,"toc2Bold":false,"toc2Italic":true,"toc2Underline":false,"toc2Caps":"","toc2Color":null,"toc2Left":0,"toc3Size":0,"toc3Bold":false,"toc3Italic":false,"toc3Underline":false,"toc3Caps":"","toc3Color":null,"toc3Left":0,"locked":true}</script><script type="application/json" id="divider-data">{"light":"#2a2926","dark":"#f2efe8","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"560 280 5546 1100\" height=\"1100\" width=\"5546\" >\u003cg transform=\"matrix(1.3333333,0,0,-1.3333333,0,1659.4267)\" >\u003cg transform=\"scale(0.1)\" >\u003cg transform=\"scale(3.06748)\" >\u003c/g>\u003cg transform=\"scale(1.47402)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16293.5,5167.4 6.5,-8.34 -4.7,8.45 c -2.7,4.81 -5.3,9.67 -7.6,14.62 1.7,-4.9 3.7,-9.74 5.7,-14.57 0,-0.05 0,-0.11 0.1,-0.16\" />\u003c/g>\u003cg transform=\"scale(1.49888)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15891,5246.15 c -31.8,37.52 -64.8,74.41 -99.2,110.3 -9,9.07 -18.1,18.19 -27.3,27.35 -5.1,5.08 -10.2,10.32 -15.4,15.31 -5.4,4.97 -10.8,9.94 -16.1,14.93 -10.9,9.85 -21.3,20.29 -32.6,29.78 -11.3,9.65 -22.6,19.34 -33.9,29.08 -46.3,37.87 -95.9,73.67 -149.4,105.6 -53.7,31.58 -111.4,57.97 -172.7,79.2 -124.3,40.39 -263.3,43.06 -396.4,7.07 -33.3,-9.1 -66.2,-20.67 -98.3,-35 -32,-14.52 -63.1,-31.87 -92.6,-52.28 -58.9,-40.67 -111.7,-94.61 -147.8,-160.58 -36,-65.92 -54.3,-142.34 -51.8,-219.21 1.2,-38.41 7.5,-76.78 18.4,-113.78 11,-37 26.2,-72.66 45,-106.39 37.5,-67.52 88.4,-127.29 147.5,-177.73 59.2,-50.4 126.9,-91.79 200.9,-121.3 9.2,-3.68 18.6,-6.96 27.9,-10.45 l 28.6,-9.25 c 9.7,-2.63 19.3,-5.45 29,-7.89 l 29,-6.36 c 9.6,-1.96 19.2,-4.6 29,-5.98 l 29.4,-4.62 c 19.6,-3.56 39.4,-4.81 59.1,-6.95 79.1,-6.98 159.1,-4.61 238.1,4.19 33.8,3.74 67.5,8.6 101.1,14.25 -0.9,-1.3 -1.9,-2.53 -2.8,-3.83 -39.8,-56.76 -68.3,-122.43 -79.5,-193.19 -5.6,-35.32 -6.8,-71.9 -2.4,-108.38 4.2,-36.45 14.2,-72.77 29.8,-106.68 3.8,-8.34 7.9,-16.54 12.4,-24.58 -276.7,-26.5 -554.9,-48.56 -833.4,-65.63 -126.1,-5.98 -252,-11.95 -377.9,-17.91 -31.4,-1.47 -62.9,-2.94 -94.3,-4.41 l -47.1,-2.17 -47.2,-1.15 c -62.9,-1.52 -125.7,-3.03 -188.4,-4.55 -62.7,-1.52 -125.4,-3.04 -188,-4.55 -31.3,-0.63 -62.5,-1.79 -93.7,-2 -31.3,-0.06 -62.4,-0.11 -93.7,-0.16 -124.7,-0.22 -249,-0.45 -372.7,-0.67 -31,-0.38 -61.9,0.79 -92.8,1.29 -30.8,0.63 -61.6,1.26 -92.4,1.9 -61.5,1.27 -122.9,2.53 -184.2,3.8 -30.6,0.62 -61.1,1.26 -91.7,1.88 -15.2,0.32 -30.5,0.62 -45.7,0.94 -15.3,0.28 -30.5,0.56 -45.7,1.35 -60.8,2.62 -121.4,5.23 -181.9,7.82 -60.3,2.59 -120.6,5.18 -180.6,7.76 -59.9,2.83 -119.7,4.4 -179.2,8.91 -118.9,7.77 -236.9,15.49 -353.8,23.13 -29.2,1.91 -58.3,3.81 -87.4,5.71 -29.1,2.13 -58,4.98 -86.9,7.42 -57.8,5.09 -115.3,10.14 -172.5,15.16 -57.2,5.03 -114.1,10.01 -170.6,14.99 -28.3,2.49 -56.5,4.97 -84.7,7.44 -28,3.1 -56,6.19 -83.9,9.27 -111.6,12.33 -221.8,24.5 -330.7,36.51 -27.2,3 -54.3,5.99 -81.3,8.97 -26.9,3.31 -53.8,7.08 -80.6,10.59 -53.5,7.12 -106.6,14.2 -159.3,21.21 -52.8,7.01 -105.1,13.98 -157,20.88 -25.9,3.45 -51.8,6.89 -77.6,10.32 -12.9,1.77 -25.7,3.29 -38.5,5.25 -12.8,1.99 -25.5,3.98 -38.3,5.97 -101.78,15.87 -201.92,31.49 -300.19,46.8 -49.1,7.66 -97.81,15.24 -146.04,22.75 -48.04,8.17 -95.54,16.99 -142.64,25.32 -94.14,16.83 -186.28,33.31 -276.41,49.43 -90.2,15.2 -177.67,34.12 -263.13,51.13 -85.4,17.25 -168.66,34.06 -249.52,50.4 -20.22,4.08 -40.3,8.13 -60.25,12.15 -19.94,3.99 -39.56,8.79 -59.11,13.08 -39.09,8.82 -77.59,17.5 -115.48,26.04 -75.73,17.07 -149.05,33.59 -219.83,49.52 -35.36,7.97 -70.13,15.78 -104.15,23.45 -34.03,8.15 -67.38,16.14 -100.08,23.97 -65.31,15.55 -128.02,31.11 -187.87,45.79 -119.95,29.76 -228.64,56.72 -325.04,80.62 -193.21,47.94 -337.99,83.03 -425.45,103.13 -162.46,37.84 -351.8,79.03 -559.77,117.8 -207.95,38.68 -434.77,74.61 -671.71,99.48 -59.08,7.02 -119.13,11.34 -179.37,16.46 -15.06,1.24 -30.14,2.49 -45.26,3.74 -15.11,1.2 -30.33,1.81 -45.51,2.75 -30.38,1.69 -60.84,3.4 -91.36,5.1 -122.15,6.51 -245.87,8.03 -368.93,5.42 -246.21,-5.27 -490.95,-29.49 -721.67,-72.28 -230.72,-42.59 -447.35,-103.39 -637.78,-176.54 -95.26,-36.42 -184.05,-75.58 -265.42,-115.61 -81.52,-39.79 -154.91,-81.95 -220.74,-121.9 -131.15,-81.16 -229.52,-158.19 -293.32,-215.83 -15.87,-14.54 -30.08,-27.24 -41.62,-39.22 -11.56,-11.94 -21.09,-22.34 -28.47,-31.09 -14.78,-17.51 -21.01,-28.49 -17.94,-32.32 3.07,-3.83 15.37,-0.44 35.84,9.38 10.23,4.91 22.51,11.42 36.7,19.45 14.16,8.06 30.87,16.8 49.09,27.33 73.21,41.59 178.38,101.53 312.53,164.95 67.37,31.09 141.33,64.26 222.56,95.11 81.09,31.09 168.67,61.36 261.94,89.1 186.43,55.79 395.92,100.22 617.73,128.41 221.8,28.36 455.92,40.07 690.96,35.11 117.56,-2.52 235.15,-8.57 351.98,-19.12 29.24,-2.68 58.42,-5.37 87.52,-8.04 14.54,-1.41 29.08,-2.49 43.58,-4.15 14.51,-1.7 28.99,-3.4 43.45,-5.1 57.83,-6.9 115.34,-12.85 172.24,-21.42 227.76,-31.01 447.02,-71.27 649.48,-112.75 202.49,-41.56 388.23,-83.96 549.02,-121.43 86.6,-20.22 230.51,-53.82 423.72,-98.92 96.87,-22.68 206.15,-48.27 326.77,-76.51 60.51,-13.93 123.76,-28.66 190.08,-43.42 33.16,-7.42 66.92,-14.99 101.41,-22.71 34.62,-7.25 69.85,-14.63 105.81,-22.15 71.85,-15.02 146.31,-30.59 223.23,-46.67 38.43,-8.04 77.53,-16.19 117.23,-24.49 19.88,-4.03 39.76,-8.56 60.04,-12.27 20.22,-3.75 40.56,-7.52 61.11,-11.33 82.13,-15.2 166.6,-30.83 253.33,-46.88 86.73,-15.78 175.39,-33.42 266.93,-47.29 91.4,-14.75 184.87,-29.85 280.34,-45.26 47.7,-7.61 95.88,-15.7 144.64,-23.13 48.84,-6.76 98.21,-13.58 147.98,-20.47 99.61,-13.77 201.08,-27.78 304.22,-42.04 13,-1.78 25.8,-3.56 38.8,-5.36 12.9,-1.75 26,-3.07 39,-4.63 26.1,-3 52.3,-6.02 78.6,-9.06 52.6,-6.06 105.5,-12.16 159,-18.32 53.4,-6.14 107.1,-12.33 161.3,-18.58 27.1,-3.05 54.2,-6.38 81.5,-9.25 27.4,-2.52 54.9,-5.06 82.4,-7.61 110,-10.17 221.6,-20.47 334.5,-30.91 28.3,-2.6 56.5,-5.21 85,-7.84 28.4,-1.98 56.9,-3.98 85.5,-5.99 57.2,-3.99 114.8,-8 172.6,-12.03 57.8,-4.03 116,-8.08 174.3,-12.14 29.2,-1.94 58.5,-4.3 87.9,-5.9 29.3,-1.39 58.8,-2.78 88.3,-4.17 118.1,-5.57 237.3,-11.18 357.4,-16.84 60,-3.45 120.4,-3.95 181,-5.69 60.5,-1.5 121.3,-2.99 182.3,-4.49 61,-1.5 122.2,-3 183.5,-4.51 15.4,-0.52 30.7,-0.5 46.1,-0.52 15.4,-0.03 30.7,-0.06 46.1,-0.09 30.9,-0.07 61.7,-0.14 92.6,-0.21 61.7,-0.12 123.6,-0.27 185.7,-0.39 31,-0.07 62.1,-0.14 93.2,-0.2 31.1,0.08 62.3,-0.52 93.5,0.44 124.7,2.54 250,5.09 375.7,7.64 31.4,0.65 62.8,1.29 94.3,1.93 31.4,0.81 62.9,2.55 94.4,3.78 63,2.7 126.1,5.4 189.3,8.11 63.1,2.71 126.3,5.43 189.7,8.14 l 47.4,2.04 47.4,3.08 c 31.7,2.07 63.3,4.14 95,6.22 126.6,8.38 253.4,16.78 380.1,25.18 314.4,25.21 628.3,56.78 939.8,93.85 6,-4.09 12.1,-8.07 18.3,-11.81 63.1,-37.8 134.3,-58.33 206.3,-63.44 71.9,-4.94 145.7,5.39 214.7,34.24 34.3,14.45 67.3,33.68 97.1,57.89 29.7,24.14 56.2,53.35 77,86.14 l 71.7,112.36 -133.6,-16.32 c -178.7,-21.82 -358.6,-41.91 -539.4,-60.14 -16.2,17.72 -30,37.5 -40.3,59.1 -22.3,45.89 -29.2,99.1 -21.7,151.84 7.3,52.78 28.2,104.74 58.6,149.89 27.5,40.82 62.9,76.22 103.4,102.08 59.6,14.47 118.9,30.34 178,46.35 l 270.6,73.35 -280.4,22.04 c -35.3,2.78 -71.3,0.03 -105.8,-7.91 -34.6,-7.91 -67.8,-20.89 -98.5,-37.71 -8.6,-4.67 -16.8,-9.7 -25,-14.93 -79.2,-19.9 -158.1,-36.48 -237,-46.7 -74.3,-9.75 -148.5,-13.26 -221.1,-8.27 -18.2,1.66 -36.4,2.36 -54.2,5.33 l -26.9,3.68 c -9,1.05 -17.7,3.34 -26.5,4.94 l -26.4,5.25 c -8.7,2 -17.1,4.3 -25.7,6.41 l -25.3,7.65 c -8.2,2.95 -16.6,5.66 -24.8,8.77 -66,24.83 -127.5,60.75 -181.4,104.83 -53.8,44.1 -100.1,96.58 -134,155.01 -34,58.31 -55.3,122.92 -58.4,187.99 -3.3,64.94 10.9,130.15 40.4,186.85 29.7,56.78 74.4,104.84 126.3,142.21 26,18.73 53.7,34.97 82.6,48.74 28.9,13.61 58.9,24.81 89.4,33.78 122,35.68 252,35.73 367.2,0.61 57.7,-18.74 113.5,-42.81 165.3,-71.97 51.7,-29.57 100.1,-63.1 145.8,-98.95 11.2,-9.24 22.3,-18.45 33.5,-27.61 11.2,-9 21.5,-19.02 32.3,-28.41 5.4,-4.77 10.7,-9.52 16,-14.27 5.3,-4.77 10.3,-9.81 15.4,-14.69 5.6,-5.31 11.1,-10.61 16.7,-15.9 5.8,-5.63 11.6,-11.17 17.2,-16.91 45.1,-45.73 87.6,-92.54 128.1,-139.47 43.1,-36.64 80.4,-76.9 116.1,-117.6 8.9,-10.31 17.6,-20.55 26.4,-30.72 l 6.5,-7.66 -4.8,8.59 c -3.3,5.8 -6.5,11.65 -9.3,17.69 -4.5,8.88 -8.4,17.94 -12.2,27.08 -8.4,10.84 -17,21.76 -25.6,32.75 -34.5,43.91 -69.8,88 -106.5,131.54\" />\u003c/g>\u003cg transform=\"scale(1.53004)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15993.3,5415.67 c -19.9,22.42 -40.6,45.83 -62.2,70.2 -22.3,25.1 -45.7,51.8 -70,78.38 -6.1,6.72 -12.2,13.49 -18.4,20.33 -3.1,3.41 -6.3,6.85 -9.4,10.3 l -4.7,5.19 -1.2,1.3 c -0.4,0.36 -0.8,1.22 -1.2,0.46 l -2.6,-2.38 c -6.8,-6.4 -13.9,-12.63 -20.4,-19.5 -3.3,-3.38 -6.7,-6.77 -10,-10.18 -3.2,-3.54 -6.5,-7.1 -9.7,-10.66 -26,-28.5 -49.7,-61.49 -70,-98.38 -5.2,-8.96 -9.9,-19.11 -14.5,-28 -4.1,-9.36 -8.7,-18.61 -12.4,-28.31 -8.1,-19.13 -14.7,-39.19 -20.8,-59.66 -6,-21.38 -10.2,-39.61 -13.7,-59.41 -3.2,-19.61 -5.7,-39.51 -6.7,-59.65 -3,-53.01 2.2,-107.84 17.5,-160.8 6.9,-23.84 15.9,-47.29 27.1,-69.86 0.3,-0.9 0.8,-1.77 1.3,-2.66 -4,10.59 -7.5,21.31 -10.5,32.17 -15.2,55.52 -19.1,113.61 -10.8,172.59 -0.6,7.18 -1.2,14.35 -1.9,21.48 -0.2,6.79 0.4,12.76 0.4,19.13 l 0.3,9.38 1,8.97 c 0.6,5.95 1,11.96 1.9,17.78 3.1,23.06 8,46.45 13.1,65.61 5.5,19.88 11.5,39.41 19,58.06 3.4,9.46 7.7,18.47 11.5,27.62 2.1,4.37 4.1,8.72 6.2,13.05 2,4.23 4.1,8.44 6.3,12.52 17.2,33.03 37.6,63.57 60.7,90.58 3,3.37 5.8,6.74 8.7,10.09 3,3.22 6,6.43 9,9.62 5.9,6.54 12.4,12.4 18.5,18.49 l 2.3,2.25 c 0.5,0.71 0.8,-0.06 1.1,-0.38 l 1.1,-1.16 4.3,-4.64 c 2.9,-3.1 5.7,-6.18 8.5,-9.24 5.7,-6.15 11.3,-12.25 16.9,-18.29 92.9,-100.93 172.6,-187.41 237.5,-257.86 131.8,-143.11 203.6,-221.07 203.6,-221.07 0,0 -70.3,79.36 -199.2,225.05 -32.2,36.42 -68.2,76.98 -107.5,121.49\" />\u003c/g>\u003cg transform=\"scale(1.37615)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 14649.2,5435.24 c 1.7,-4.4 3.3,-9.05 5.2,-13.25 1.8,-4.18 3.7,-8.37 5.5,-12.58 3.8,-8.36 7.6,-16.77 11.4,-25.24 4.2,-8.26 8.6,-16.41 12.9,-24.64 4.4,-8.19 8.6,-16.53 13.7,-24.37 38.3,-64.16 87.3,-122.92 143.1,-173 111.3,-101.09 246.9,-171.36 382,-218.89 17,-5.83 33.9,-11.66 50.9,-17.47 17,-5.26 34.1,-10.09 51.1,-15.1 8.5,-2.44 16.9,-5.02 25.4,-7.32 8.5,-2.1 17,-4.2 25.5,-6.3 17,-4.08 33.8,-8.52 50.6,-12.2 33.8,-6.78 67,-14.22 100.1,-19.17 16.5,-2.61 32.8,-5.71 49.1,-7.84 16.2,-2.14 32.3,-4.27 48.2,-6.38 15.9,-2.29 31.8,-3.68 47.4,-5.32 15.7,-1.55 31.1,-3.27 46.3,-4.6 15.3,-1.16 30.4,-2.3 45.3,-3.43 14.9,-1.19 29.6,-2.22 44.1,-2.86 29,-1.51 57.1,-3.14 84.2,-3.8 13.5,-0.43 26.8,-0.86 39.9,-1.29 13,-0.23 25.8,-0.45 38.3,-0.67 100.1,-1.53 182.7,-0.34 240.3,0.59 57.5,1.06 90.3,1.66 90.3,1.66 0,0 -32.5,4.22 -89.6,11.63 -57,7.53 -138.9,18.43 -236.7,34.36 -12.2,2.01 -24.7,4.06 -37.4,6.16 -12.7,2.29 -25.6,4.61 -38.8,6.98 -26.3,4.51 -53.4,10.1 -81.2,15.67 -14,2.66 -28,5.74 -42.2,8.99 -14.2,3.17 -28.5,6.38 -43.2,9.64 -14.3,3.59 -28.9,7.22 -43.7,10.89 -14.7,3.74 -29.6,7.24 -44.4,11.64 -14.8,4.19 -29.8,8.42 -44.9,12.68 -15,4.22 -29.9,9.39 -45.1,14.08 -30.3,9.1 -60.3,20.57 -90.6,31.3 -15.1,5.64 -30,11.99 -45,17.96 -7.5,3.02 -15,6.05 -22.6,9.09 l -22.1,10.02 c -14.7,6.77 -29.6,13.34 -44.3,20.27 -14.4,7.39 -28.8,14.8 -43.3,22.21 -14.6,7.06 -28.5,15.49 -42.5,23.52 l -21,12.09 -10.5,6.02 -10.1,6.38 c -27.2,16.64 -52.9,35.06 -77.9,53.65 -49.4,37.94 -94.1,79.18 -130.3,123.18 -36.8,43.59 -64.5,89.77 -83.6,134.95 -2.7,5.53 -4.5,11.33 -6.5,16.97 -2.1,5.63 -4.1,11.22 -6.1,16.78 -1.6,5.64 -3.2,11.25 -4.8,16.82 l -2.4,8.26 c -0.9,2.74 -1.3,5.22 -1.8,7.8 -4.5,20.48 -7.1,41.1 -7.6,61.28 -1.1,40.36 4.9,78.32 14.7,110.27 9.8,32.03 22.9,58.2 36.3,77.72 27,39.45 51.3,53.89 61,61.47 9.6,7.15 23.2,15.99 32,21.12 10.3,6.18 24.4,11.66 42.2,15.61 17.9,3.49 39.3,5.08 61.7,3 5.6,-0.23 11.1,-1.33 16.8,-1.89 5.6,-1.11 11.4,-1.77 17,-3.19 11.3,-2.27 22.3,-5.6 33.1,-9.23 43.5,-14.8 78.5,-38.97 104.3,-64.72 12.9,-12.83 23.4,-26 33.8,-36.4 9.8,-10.37 19.9,-17.96 30.6,-18.87 10.6,-0.91 21.5,5.11 31.9,19.29 9.6,14.09 18.5,36.71 20.4,66.46 1.9,29.58 -3.4,65.82 -18.5,102.68 -7.2,18.68 -17.3,36.81 -29,55.05 -12,17.7 -25.8,35.43 -41.6,51.56 -63.2,65.22 -155.9,112.54 -256.5,121.8 -50.1,4.43 -101.8,-0.36 -148.5,-15.27 -48.5,-15.48 -83.1,-35.63 -112.5,-56.73 -14.2,-10.7 -37,-28.81 -62.2,-56.75 -25,-27.87 -52.8,-65.28 -75.8,-111.86 -46.6,-92.72 -74.7,-221.34 -50.8,-362.26 5.9,-35.16 15.5,-70.97 29,-106.66\" />\u003c/g>\u003cg transform=\"scale(1.25047)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 13824.1,5296.01 c 14.2,-25.9 31.4,-51.72 51.5,-76.29 9.5,-12.13 21.5,-25.1 33.3,-37.21 6.1,-5.8 12.2,-11.67 18.5,-17.61 6.4,-5.7 12.9,-11.04 19.5,-16.49 26.5,-21.31 55.2,-39.73 85.1,-54.93 29.9,-15.15 61,-26.82 92.2,-35.58 62.5,-17.68 126.1,-22.1 185.2,-16.64 59.2,5.83 114.1,22.09 159.8,45.45 22.8,11.51 43.2,25.14 61.1,39.02 17.6,14.36 32.7,29.04 44.7,43.97 24.2,29.75 37,58.05 40.8,79.7 3.9,21.75 -0.1,36.36 -9.5,43.1 -19.7,13.94 -57.4,-4.01 -107.8,-14.32 -12.5,-2.79 -26.1,-4.85 -40.1,-6.63 -14.3,-1.35 -29,-2.51 -44.4,-2.31 -30.8,0.13 -63.8,4.36 -96.4,13.06 -32.5,9.04 -64.6,22.26 -92.1,39.65 -13.7,8.6 -26.5,17.84 -37.6,27.74 -11.1,9.93 -20.6,20.24 -28.8,30.5 -1.9,2.66 -4,5.1 -5.8,7.69 -1.7,2.65 -3.5,5.22 -5.2,7.71 -3.1,5.41 -6,9.69 -9.3,15.99 -6.5,11.57 -11.9,23.21 -16.3,34.87 -9.4,22.97 -14.8,46.01 -19.4,66.38 -1.9,10.32 -5.6,26.98 -7.9,50.67 -0.8,5.86 -0.7,12.31 -1.3,19.02 0,6.8 -0.5,13.97 -0.1,21.6 0.2,15.19 1.3,32.07 4.1,50.27 5.4,36.3 16.8,78.33 37.8,120.41 10.5,20.95 23.3,41.79 38.6,61.61 16.9,20.18 35.4,41.6 58.1,60.51 10.8,10.16 23.3,18.82 35.6,28.4 6.2,4.63 13,8.67 19.6,13.17 l 9.9,6.68 c 3.5,2.11 7.1,4.02 10.6,6.07 27.8,17.1 59.3,31.05 92.2,43.93 66.5,24.96 142,40.83 221,44.16 10,0.22 19.9,1.09 29.9,0.86 9.9,-0.11 19.9,-0.22 30,-0.32 20.3,-1.12 40.9,-1.99 61.6,-4.45 41.4,-4.41 83.4,-11.06 125.4,-21.09 42.1,-9.85 84.3,-22.16 126.2,-36.52 42,-14.37 83.7,-31.25 124.8,-49.4 82.6,-36.19 162.9,-79.71 240.8,-124.94 77.5,-45.63 151.9,-93.92 222.4,-142.67 35.5,-24.2 69.5,-49.11 102.9,-73.27 33.1,-24.76 65.5,-48.74 96.5,-72.96 62.3,-47.93 120,-94.67 172.8,-138.27 105.6,-87.3 191.5,-161.93 251.4,-213.94 59.9,-52.13 94,-81.75 94,-81.75 0,0 -30.3,33.42 -83.7,92.24 -53.5,58.72 -130.1,142.91 -225.4,242.49 -47.7,49.75 -100,103.34 -157.2,158.92 -28.3,28.02 -58.3,56.05 -88.9,85 -31,28.4 -62.7,57.7 -95.9,86.57 -66.2,58.01 -136.8,116.44 -211.9,173 -75.2,56.08 -154.4,111.62 -239.6,161.19 -85,49.92 -175.7,94.24 -271.6,128.3 -47.8,17.22 -97.3,31.04 -147.3,42.08 -25,5.78 -50.3,9.86 -75.6,14.01 -12.9,1.61 -25.7,3.2 -38.5,4.79 -12.9,1.65 -25.8,2.16 -38.7,3.24 -102.7,7.07 -205,-2.12 -301.7,-26.66 -48.2,-12.74 -95.3,-28.01 -139.8,-48.65 -5.5,-2.48 -11.2,-4.82 -16.6,-7.44 -5.4,-2.77 -10.9,-5.54 -16.3,-8.3 -10.8,-5.64 -21.7,-10.87 -32.1,-16.9 -20.8,-12.43 -41.5,-24.23 -60.7,-38.31 -39.4,-26.54 -74.2,-57.59 -106.5,-89.47 -32.6,-33.62 -60.1,-69.07 -83.1,-104.78 -45.8,-71.63 -73.8,-143.9 -90.3,-209.37 -8.2,-32.75 -13.3,-63.97 -16.5,-92.88 -1.8,-14.42 -2.4,-28.38 -3.3,-41.59 -0.3,-13.31 -1,-25.87 -0.6,-37.83 0.7,-47.76 6.6,-84.16 11,-106.44 9.4,-44.53 26,-96.11 54.9,-147.81\" />\u003c/g>\u003cg transform=\"scale(1.5182)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15777.1,6388.35 c 5.1,-11.47 10.6,-23.55 16.6,-35.14 12.3,-23.14 25.7,-46.14 39,-65.69 6.5,-9.98 13,-19.18 19.5,-27.03 6.2,-8.22 12.3,-15.13 18.1,-20.47 3,-2.65 7.9,-6.91 14.7,-12.15 3.4,-2.54 7.3,-5.49 11.7,-8.82 4.1,-3.29 8.8,-6.97 13.8,-11 10.2,-7.68 21.2,-17.35 33.9,-27.71 6.2,-5.39 12.6,-11.08 19.3,-17.04 6.8,-5.91 13.3,-12.51 20.4,-19.1 27.9,-26.81 58,-59.25 87.1,-96.38 29,-37.05 56.9,-78.84 80.9,-122.9 24,-44 44.4,-90.16 60,-134.93 15.7,-44.74 26.6,-88.03 33.7,-125.73 3.7,-18.85 6,-36.29 8.2,-51.85 1.9,-15.54 3,-29.17 4.1,-40.45 1.3,-22.61 2,-35.49 2,-35.49 0,0 3.7,12.48 10.1,34.34 2.6,11.09 6.2,24.62 9.6,40.38 3.3,15.78 7,33.76 9.9,53.68 6,39.8 10.3,87.36 10.1,139.43 -0.1,52.05 -4.7,108.54 -14.7,165.5 -9.7,56.98 -25,114.29 -44.2,167.94 -19.2,53.7 -42.3,103.77 -65.9,146.96 -6,10.69 -11.7,21.3 -17.7,31.11 -6.1,9.91 -11.9,19.38 -17.4,28.35 -11.9,17.63 -22.5,33.9 -32.8,47.31 -5.2,6.9 -10,13.18 -14.3,18.81 -4.4,5.63 -8.6,10.62 -12.4,15.07 -7.6,8.86 -13.4,15.49 -17.4,19.13 -8,7.32 -18,15.07 -29.3,22.83 -11.6,7.42 -24.6,14.89 -38.6,21.75 -28.3,13.33 -60.1,24.35 -91.4,29.6 -15.6,2.65 -30.7,4.34 -45.3,4.09 -14.5,-0.14 -27.7,-1.17 -40,-4.32 -24.2,-5.98 -42.1,-17.29 -50.9,-34.55 -8.9,-17.25 -8.1,-38.69 -2.3,-60.98 3.1,-10.97 7,-22.98 11.9,-34.55\" />\u003c/g>\u003cg transform=\"scale(1.44975)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 14968.9,6174.37 c 14.4,3.68 31.5,7.33 48.1,12.85 4.3,1.43 8.5,2.84 12.7,4.23 2.1,0.77 4.2,1.52 6.4,2.26 2.2,0.67 4.4,1.34 6.6,2 9,2.7 18,5.63 26.9,8.75 17.3,6.77 36.5,11.78 54.1,18.36 8.7,3.45 18,5.9 26.9,8.76 8.9,2.83 17.5,5.77 25.8,8.8 17.1,5.23 33.4,10.3 47.8,15.89 15.1,4.46 28.4,9.29 39.6,14.35 5.5,2.66 14.7,6.13 26.6,11.85 5.9,2.79 12.7,5.99 20.2,9.57 7.6,3.04 15.9,6.43 25,10.1 17.8,8.19 39.1,14.32 62.7,22.8 11.9,3.27 24.4,6.71 37.5,10.3 6.6,2.08 13.4,3.27 20.3,4.67 6.9,1.43 13.9,2.88 21.1,4.36 57.4,10.91 124.2,16.1 194.5,9.13 4.4,-0.44 8.9,-0.44 13.3,-1.23 4.3,-0.69 8.8,-1.39 13.2,-2.09 8.9,-1.37 17.8,-2.76 26.8,-4.14 4.6,-0.55 9,-1.59 13.5,-2.7 l 13.4,-3.15 c 9,-2.1 18.1,-4.2 27.2,-6.31 8.9,-2.8 17.9,-5.61 26.9,-8.42 l 13.6,-4.22 c 4.5,-1.34 9.1,-2.8 13.4,-4.67 l 26.7,-10.47 13.4,-5.24 c 4.4,-1.89 8.7,-4.09 13,-6.11 70.1,-31.89 135.6,-75.36 190.8,-124.04 55.4,-48.57 100.1,-102.22 133.5,-151.78 4.1,-6.25 8.2,-12.37 12.1,-18.34 2,-3 4,-5.97 5.9,-8.9 1.9,-2.94 3.4,-6.02 5.2,-8.97 6.7,-11.94 13.1,-23.26 19.1,-33.89 3.2,-5.29 5.6,-10.64 8,-15.82 2.5,-5.17 4.8,-10.15 7,-14.95 4.6,-9.64 8.7,-18.49 12.4,-26.48 12.7,-33.09 19.9,-51.92 19.9,-51.92 0,0 -2.8,20.13 -7.7,55.5 -1.9,8.78 -4,18.5 -6.3,29.1 -1.1,5.32 -2.4,10.87 -3.6,16.64 -1.2,5.78 -2.5,11.79 -4.4,17.78 -3.7,12.18 -7.5,25.14 -11.5,38.82 -1.1,3.42 -2,6.97 -3.2,10.41 -1.3,3.44 -2.6,6.92 -3.9,10.43 -2.6,7.07 -5.4,14.31 -8.2,21.7 -22.7,58.96 -56.7,126.36 -105,192.85 -48,66.51 -110.1,132 -183.6,187.55 -4.6,3.5 -9.1,7.17 -13.8,10.54 l -14.3,9.72 -29,19.46 c -4.7,3.36 -9.8,6.34 -14.8,9.19 l -15.2,8.73 c -10.2,5.81 -20.3,11.62 -30.5,17.41 -10.6,5.09 -21.2,10.17 -31.6,15.23 l -15.9,7.56 c -5.2,2.57 -10.6,5.05 -16,7.05 -11,4.26 -21.8,8.5 -32.6,12.72 -5.5,2.09 -10.9,4.19 -16.3,6.27 -5.5,2.17 -11,3.54 -16.6,5.33 -88,28.72 -177,41.01 -256.2,42.32 -9.9,0.01 -19.7,0.02 -29.3,0.02 -9.6,-0.01 -19.1,0.09 -28.4,-0.74 -18.6,-1.32 -36.4,-2.59 -53.4,-3.8 -33.7,-4.71 -64.8,-8.22 -91.2,-14.69 -13.4,-2.98 -25.8,-5.72 -36.9,-8.2 -11.1,-3.03 -21.2,-6.14 -30.2,-8.83 -17.8,-5.59 -31.4,-9.57 -39.3,-13.22 -15.9,-7.05 -33.9,-16.23 -53,-27.03 -18.6,-11.96 -38.3,-25.38 -57.7,-40.49 -9.4,-8 -18.9,-16.27 -28.2,-24.74 -9.3,-8.52 -18.6,-16.9 -27.1,-26.57 -17,-19.03 -33.7,-37.34 -47,-57.9 -6.8,-9.99 -13.2,-19.88 -19.1,-29.57 -1.4,-2.39 -2.8,-4.8 -4.3,-7.23 -1.3,-2.5 -2.5,-5 -3.8,-7.54 -2.5,-4.98 -4.8,-9.9 -7,-14.74 -4.4,-9.69 -8.3,-19.06 -11.5,-28.01 -1.6,-4.51 -3.2,-8.76 -4.4,-13.2 -1.1,-4.46 -2,-8.8 -2.9,-13 -6.5,-33.71 -2.9,-58.77 12.8,-71.66 15.7,-12.89 41.7,-12.94 71,-6.36\" />\u003c/g>\u003cg transform=\"scale(1.43929)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15221.3,3197.28 c 0.4,3.65 1,7.28 1.5,10.94 1,7.31 2,14.66 3,22.03 3,14.59 5.3,29.53 9.4,44.15 3.3,14.86 8.2,29.32 12.6,44.07 2.5,7.27 5.3,14.42 7.9,21.69 1.4,3.63 2.6,7.28 4.1,10.92 l 4.8,10.95 9.5,22.05 10.6,21.58 5.4,10.85 c 1.8,3.58 3.8,7.05 5.8,10.58 l 11.8,21.23 c 16.9,27.65 34.6,55.26 55,81.03 39.9,52.38 87.4,99.71 137.8,142.64 50.5,42.95 105,80.5 159.5,114.18 109.4,67.26 220.1,117.17 315.9,156.66 96,39.14 177.5,67.77 234.5,87.54 57.1,19.38 89.6,30.39 89.6,30.39 0,0 -33.7,-6.56 -93,-18.1 -59.2,-12 -144,-29.51 -245.8,-55.91 -101.6,-26.86 -220.6,-62.24 -344.7,-117.54 -62,-27.79 -125.4,-60.13 -187.3,-100.01 -61.6,-39.87 -122.4,-86.23 -177.1,-141.36 -27.8,-27.07 -53.3,-56.99 -77.9,-87.74 l -17.7,-23.74 c -2.8,-3.98 -5.9,-7.9 -8.7,-11.96 l -8.2,-12.31 -16.5,-24.71 -15.1,-25.48 -7.6,-12.77 c -2.5,-4.3 -4.7,-8.88 -7.1,-13.32 -4.7,-8.95 -9.5,-17.85 -14,-26.91 -8.3,-18.3 -17,-36.54 -24,-55.41 -7.7,-18.59 -13.6,-37.82 -19.9,-56.86 -2.8,-9.63 -5.3,-19.34 -8,-29.01 -1.2,-4.85 -2.6,-9.66 -3.8,-14.54 l -3.1,-14.71 c -17.3,-78.19 -20.7,-159.44 -9.5,-238.45 1.8,-9.88 3.6,-19.69 5.4,-29.45 1,-4.88 1.8,-9.77 2.8,-14.62 1.3,-4.84 2.6,-9.65 3.8,-14.46 2.6,-9.61 5,-19.21 7.9,-28.7 3.3,-9.38 6.5,-18.72 9.8,-28 1.7,-4.63 3.4,-9.25 5.1,-13.85 2,-4.51 4,-9.01 5.9,-13.48 4.1,-8.96 8.2,-17.85 12.2,-26.67 4.5,-8.6 9.3,-17.05 14,-25.47 4.8,-8.41 9.2,-16.68 15.1,-25.18 44.5,-67.8 101.9,-116.69 159.1,-151.24 57.4,-34.58 115.7,-54.97 169.2,-65.63 26.7,-5.19 52.4,-7.91 76.2,-8.95 23.8,-0.71 45.9,-0.04 65.6,2.21 39.5,4.08 69.4,12.82 87.6,18.9 36.1,12.54 77.3,33.6 115.4,65.15 18.2,15.15 39.3,35.73 56.2,58.33 16.9,22.75 31.6,47.65 42.3,73.72 10.7,26.04 18.5,52.96 23,79.79 4.2,26.81 5.6,53.49 4.5,79.48 -1.4,25.97 -5.3,51.21 -11.2,75.36 -6,24.14 -14.5,47.12 -24.5,68.68 -10,21.54 -22.3,41.5 -35.5,59.64 -13.7,18.02 -28.4,34.21 -44.3,47.89 -31.5,27.61 -66.8,44.65 -97.3,51.56 -30.7,7.02 -56.1,4.38 -72.6,-1.72 -16.8,-6.6 -25,-15.82 -26.2,-25.88 -1,-10.24 4.9,-21.05 13.5,-32.47 8.5,-11.81 19.3,-24.98 28.8,-40.48 9.4,-15.59 17.8,-33.16 23.6,-53.47 3,-10.06 5.2,-20.94 7,-31.96 1.5,-11.33 2.7,-22.81 2.7,-34.65 0,-11.87 -0.5,-23.74 -2.1,-35.45 -1.8,-11.7 -4.1,-23.06 -7.3,-33.71 -3.3,-10.58 -7.4,-20.34 -11.8,-28.97 -4.5,-8.53 -9.6,-15.66 -14.5,-21.63 -5,-5.95 -10.3,-10.09 -14.8,-13.73 -2.5,-1.55 -4.7,-3.32 -7.1,-4.44 -1.7,-1.21 -5.7,-3.26 -8.6,-5.18 -12.6,-7.01 -24.7,-11.77 -36.2,-15.83 -5.8,-1.81 -15,-5.55 -29.4,-8.5 -7,-1.66 -15.6,-2.71 -25.3,-3.65 -9.8,-0.59 -20.9,-0.8 -33.3,0.05 -24.6,1.95 -54.3,8.17 -84.7,21.59 -30.3,13.31 -61.3,33.76 -85,61.16 -3.1,3.08 -6.1,7.52 -9.1,11.68 -3.2,4.2 -6.4,8.41 -9.6,12.66 -2.7,4.59 -5.6,9.2 -8.4,13.85 l -4.5,6.97 -3.7,7.51 c -2.6,5.02 -5.2,10.09 -7.8,15.18 -2.2,5.38 -4.5,10.8 -6.8,16.25 l -3.4,8.24 c -1,2.83 -1.8,5.76 -2.8,8.65 -1.9,5.81 -3.8,11.66 -5.8,17.54 -13,48.19 -18.9,103.71 -13.6,161.82 l 0.8,10.92\" />\u003c/g>\u003cg transform=\"scale(1.52682)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16247.2,3862.32 c -3.5,-7.19 -7.2,-14.67 -11.1,-22.43 -3.7,-7.79 -7.7,-15.81 -12.3,-23.91 -8.8,-16.28 -18.2,-33.6 -28.3,-51.89 -4.7,-9.19 -10.3,-18.36 -15.9,-27.77 -5.5,-9.4 -11.3,-19.02 -17.1,-28.86 -47,-78.51 -106.7,-167.35 -175,-260.91 -68.2,-93.69 -144.7,-192.38 -221.2,-294.33 -19.2,-25.35 -38.1,-51.39 -57.2,-77.11 -18.9,-25.9 -37.6,-52.22 -56.3,-78.25 -18.2,-26.55 -36.7,-52.81 -54.5,-79.38 -8.7,-13.42 -17.4,-26.77 -26.2,-40.06 -8.7,-13.32 -17.4,-26.43 -25.7,-40.19 -67.5,-108.57 -122.3,-218.81 -163,-321.18 -20.4,-51.17 -37.5,-100.3 -51,-146.15 -13.5,-45.82 -24.2,-88.15 -31.8,-125.77 -15.6,-75.15 -20.6,-130.65 -21.9,-155.47 -2.3,-49.75 1.7,-116.18 16.2,-186.17 14.1,-69.96 40.5,-142.97 74.1,-204.37 33.4,-61.65 74.2,-111.03 110.1,-140.43 9.1,-7.34 17.5,-13.76 25.7,-18.67 8.3,-4.85 16,-8.58 23,-11.07 14,-4.98 25.2,-5.04 33.2,0.39 8,5.44 12.4,16.05 14.1,30.2 0.8,7.14 1,15.13 0.6,23.84 -0.4,8.71 -0.7,18.53 -1.9,28.78 -4.1,41.15 -12.4,93.13 -17.2,148.74 -5,55.62 -7.3,114.67 -5.7,170.03 1.1,55.28 5.1,106.59 6.8,146.03 1.1,19.7 1.1,63.81 7,127 2.8,31.58 7.6,67.9 14.4,108.08 6.7,40.2 16,84.22 28.1,131.03 24,93.6 59.7,198.42 107.5,304.95 5.8,13.3 12.3,26.8 18.8,40.35 6.4,13.58 12.9,27.22 19.5,40.92 13.3,27.33 27.4,54.72 41.3,82.39 14.6,27.47 29,55.17 43.9,82.79 15.1,27.59 29.9,55.27 45.3,82.82 61.1,110.24 123.7,219.55 178.9,323.41 55.4,103.76 103,202.23 139,288.05 4.5,10.74 8.9,21.26 13.1,31.52 4.3,10.24 8.5,20.22 12,30.21 7.4,19.79 14.4,38.55 21,56.16 3.4,8.72 6.2,17.37 8.9,25.72 2.7,8.34 5.3,16.35 7.8,24.06 5,15.38 9.5,29.49 13.7,42.22 14,51.54 22.1,80.83 22.1,80.83 0,0 -12.1,-27.74 -33.3,-76.57 -5.9,-11.94 -12.4,-25.17 -19.5,-39.58\" />\u003c/g>\u003cg transform=\"scale(1.59917)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16280.4,4845.98 c 14.7,50.67 19.6,103.12 16.8,153.84 -0.9,19.27 -3.4,38.31 -6.5,57.07 -3.3,18.95 -7.3,36.39 -13,56.85 -5.9,19.58 -12.2,38.77 -20,57.07 -3.5,9.29 -7.9,18.14 -11.9,27.09 -4.3,8.51 -8.8,18.23 -13.8,26.79 -19.4,35.3 -42.1,66.87 -66.9,94.13 -3.1,3.41 -6.2,6.81 -9.3,10.2 -3.2,3.26 -6.4,6.51 -9.6,9.74 -6.3,6.58 -13,12.54 -19.5,18.66 l -2.5,2.27 c -0.4,0.73 -0.8,-0.09 -1.2,-0.43 l -1.1,-1.25 -4.5,-4.96 c -3,-3.3 -6,-6.59 -9,-9.86 -5.9,-6.54 -11.8,-13.02 -17.6,-19.45 -23.3,-25.43 -45.7,-50.98 -67,-74.99 -20.6,-23.32 -40.5,-45.72 -59.5,-67.17 -37.6,-42.58 -72,-81.4 -102.8,-116.24 -123.4,-139.39 -190.6,-215.32 -190.6,-215.32 0,0 68.7,74.59 194.7,211.52 62.1,67.4 138.4,150.14 227.3,246.71 5.4,5.78 10.7,11.61 16.1,17.5 2.8,2.93 5.5,5.87 8.2,8.84 l 4.1,4.44 1,1.11 c 0.4,0.3 0.7,1.05 1,0.36 l 2.3,-2.15 c 5.9,-5.83 12.1,-11.43 17.7,-17.69 2.9,-3.05 5.7,-6.13 8.6,-9.21 2.8,-3.2 5.5,-6.42 8.3,-9.65 22.1,-25.84 41.6,-55.06 58.1,-86.67 2.2,-3.9 4.2,-7.93 6,-11.97 2,-4.14 4,-8.31 6,-12.48 3.6,-8.76 7.7,-17.38 11,-26.44 7.2,-17.84 12.9,-36.53 18.2,-55.55 4.9,-18.33 9.5,-40.7 12.5,-62.76 0.8,-5.58 1.2,-11.33 1.9,-17.02 l 0.8,-8.59 0.4,-8.96 c 0,-6.1 0.6,-11.82 0.3,-18.31 -0.6,-6.82 -1.2,-13.69 -1.7,-20.56 7.9,-56.43 4.1,-112.01 -10.4,-165.13 -2.9,-10.38 -6.3,-20.63 -10,-30.77 0.4,0.85 0.9,1.68 1.3,2.55 10.6,21.59 19.2,44.02 25.8,66.84\" />\u003c/g>\u003cg transform=\"scale(1.59458)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16292.9,4776.8 -4.3,-7.81 6,7.71 c 0.1,0.05 0.1,0.1 0.1,0.15 1.9,4.46 3.7,8.94 5.3,13.46 -2.2,-4.57 -4.6,-9.07 -7.1,-13.51\" />\u003c/g>\u003cg transform=\"scale(2.80107)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16288.8,2379.04 c -4,4.68 -9.1,10.25 -15.3,16.64 -6.2,6.41 -13.8,13.21 -22.3,20.99 -34.1,30.84 -86.7,72.06 -156.9,115.49 -35.2,21.38 -74.5,43.94 -118.1,65.23 -43.6,21.42 -91.1,42.37 -142.1,61.86 -101.8,39.14 -217.8,71.68 -341.3,94.47 -123.4,22.9 -254.4,35.86 -386.1,38.68 -65.9,1.4 -132,0.58 -197.4,-2.9 -16.4,-0.91 -32.6,-1.83 -48.9,-2.73 -8.1,-0.5 -16.3,-0.83 -24.4,-1.47 -8,-0.67 -16.1,-1.34 -24.2,-2 -32.2,-2.75 -64.3,-5.06 -96,-8.81 -126.8,-13.31 -248.1,-32.53 -359.4,-53.24 -111.3,-20.74 -212.6,-42.78 -299.5,-63.03 -46.8,-10.76 -124.3,-29.53 -227.7,-55.19 -51.6,-12.79 -109.7,-27.21 -173.9,-43.14 -32.1,-7.85 -65.6,-16.18 -100.6,-24.5 -17.5,-4.19 -35.3,-8.47 -53.5,-12.82 -18.2,-4.11 -36.8,-8.29 -55.7,-12.55 -37.9,-8.53 -77.2,-17.37 -117.7,-26.5 -20.3,-4.57 -40.9,-9.22 -61.8,-13.94 -10.4,-2.29 -20.9,-4.86 -31.6,-7 -10.7,-2.15 -21.4,-4.31 -32.2,-6.5 -43.3,-8.74 -87.9,-17.74 -133.6,-26.97 -45.7,-9.1 -92.5,-19.22 -140.8,-27.36 -48.2,-8.62 -97.5,-17.44 -147.9,-26.45 -25.1,-4.46 -50.6,-9.18 -76.3,-13.55 -25.8,-4.01 -51.9,-8.07 -78.2,-12.17 -52.5,-8.2 -106.1,-16.55 -160.6,-25.05 -6.8,-1.06 -13.6,-2.12 -20.5,-3.19 -6.8,-1.05 -13.7,-1.86 -20.6,-2.81 -13.8,-1.83 -27.6,-3.67 -41.5,-5.52 -27.8,-3.69 -55.8,-7.42 -84,-11.17 -28.2,-3.76 -56.6,-7.54 -85.3,-11.35 -14.3,-1.88 -28.7,-3.9 -43.1,-5.67 -14.5,-1.6 -29,-3.19 -43.5,-4.8 -58.2,-6.43 -117.2,-12.94 -177,-19.53 -14.9,-1.65 -29.9,-3.31 -44.9,-4.97 -15,-1.32 -30.1,-2.65 -45.3,-3.98 -30.2,-2.66 -60.7,-5.33 -91.3,-8.02 -30.6,-2.69 -61.4,-5.39 -92.3,-8.11 -15.4,-1.31 -30.9,-2.83 -46.5,-3.97 -15.5,-1.02 -31.1,-2.03 -46.8,-3.05 -62.5,-4.09 -125.6,-8.22 -189.3,-12.38 -31.8,-2.42 -63.8,-3.26 -95.9,-4.77 -32.1,-1.38 -64.3,-2.77 -96.6,-4.15 -32.4,-1.39 -64.8,-2.79 -97.3,-4.19 -8.2,-0.42 -16.3,-0.57 -24.5,-0.72 -8.1,-0.17 -16.3,-0.33 -24.4,-0.5 -16.4,-0.34 -32.7,-0.68 -49.1,-1.01 -32.8,-0.68 -65.7,-1.35 -98.6,-2.03 -16.5,-0.34 -33,-0.68 -49.4,-1.02 -16.6,-0.27 -33.1,-0.89 -49.7,-0.69 -66.2,0.12 -132.7,0.24 -199.4,0.36 -16.7,0.02 -33.4,0.05 -50.2,0.09 -16.7,0.11 -33.4,0.72 -50.1,1.06 -33.5,0.81 -67,1.63 -100.6,2.44 -33.5,0.81 -67.2,1.62 -100.8,2.44 l -25.2,0.61 -25.2,1.16 c -16.9,0.79 -33.7,1.57 -50.5,2.36 -67.4,3.19 -134.8,6.38 -202.3,9.58 -148.95,9.14 -297.82,20.94 -445.91,35.12 2.4,4.3 4.61,8.69 6.64,13.15 8.36,18.15 13.68,37.59 15.96,57.09 2.36,19.52 1.71,39.1 -1.28,58 -6.04,37.86 -21.25,73 -42.56,103.38 -0.46,0.69 -1,1.35 -1.5,2.04 17.96,-3.02 35.99,-5.62 54.12,-7.63 42.27,-4.7 85.04,-5.97 127.38,-2.24 10.57,1.15 21.14,1.82 31.64,3.72 l 15.7,2.48 c 5.25,0.74 10.39,2.15 15.57,3.2 l 15.49,3.4 c 5.18,1.31 10.36,2.82 15.53,4.22 l 15.28,4.95 c 5,1.87 10.03,3.62 14.96,5.59 39.56,15.79 75.79,37.94 107.49,64.91 31.64,26.99 58.79,58.98 78.89,95.1 10.1,18.05 18.3,37.14 24.1,56.94 5.9,19.8 9.2,40.33 9.9,60.88 1.3,41.13 -8.5,82.03 -27.7,117.3 -19.4,35.3 -47.63,64.17 -79.15,85.93 -15.78,10.92 -32.42,20.21 -49.55,27.97 -17.18,7.68 -34.78,13.87 -52.59,18.73 -71.22,19.26 -145.62,17.83 -212.13,-3.78 -32.81,-11.36 -63.66,-25.48 -92.43,-42.38 -28.6,-17.09 -55.12,-36.24 -79.9,-56.51 -6.07,-5.21 -12.1,-10.4 -18.14,-15.56 -6.07,-5.08 -11.64,-10.66 -17.45,-15.93 -2.86,-2.67 -5.75,-5.33 -8.61,-7.99 -2.82,-2.67 -5.53,-5.48 -8.28,-8.19 -4.89,-4.9 -9.78,-9.79 -14.6,-14.64 -18.42,-19.2 -36.06,-38.95 -53.05,-59.02 -19.64,-23.3 -38.56,-46.89 -57.02,-70.39 -4.6,-5.88 -9.17,-11.72 -13.71,-17.53 -2,-4.89 -4.1,-9.74 -6.49,-14.49 -1.5,-3.23 -3.22,-6.36 -5,-9.46 l -2.57,-4.6 3.5,4.1 c 4.67,5.44 9.35,10.92 14.1,16.44 19.1,21.78 39.05,43.32 62.12,62.93 21.67,25.11 44.41,50.16 68.54,74.63 3.04,3.07 6.14,6.03 9.25,9.05 2.96,2.83 5.92,5.66 8.89,8.51 2.75,2.61 5.42,5.31 8.28,7.86 2.82,2.54 5.68,5.08 8.53,7.63 5.79,5.03 11.32,10.39 17.32,15.2 5.96,4.91 11.92,9.83 17.92,14.78 24.42,19.18 50.34,37.12 78.01,52.95 27.73,15.6 57.58,28.48 88.43,38.51 61.65,18.79 131.23,18.76 196.53,-0.32 16.31,-4.81 32.34,-10.8 47.8,-18.08 15.46,-7.37 30.31,-16.06 44.2,-26.08 27.77,-20 51.73,-45.72 67.65,-76.1 15.7,-30.34 23.3,-65.23 21.6,-99.98 -1.7,-34.83 -13.1,-69.4 -31.27,-100.6 -18.18,-31.27 -42.95,-59.35 -71.73,-82.95 -28.81,-23.59 -61.76,-42.81 -97.03,-56.09 -4.39,-1.67 -8.89,-3.12 -13.32,-4.7 l -13.53,-4.09 c -4.57,-1.13 -9.07,-2.36 -13.71,-3.43 l -14.13,-2.81 c -4.75,-0.85 -9.39,-2.08 -14.21,-2.64 l -14.39,-1.97 c -9.53,-1.59 -19.28,-1.97 -28.99,-2.85 -38.88,-2.68 -78.58,-0.8 -118.35,4.42 -42.19,5.47 -84.39,14.34 -126.8,24.99 -4.36,2.8 -8.79,5.49 -13.36,7.99 -16.46,9 -34.2,15.95 -52.69,20.18 -18.5,4.25 -37.74,5.72 -56.66,4.23 l -150.01,-11.79 144.8,-39.25 c 31.63,-8.57 63.33,-17.06 95.25,-24.8 21.63,-13.84 40.59,-32.78 55.3,-54.63 16.28,-24.16 27.49,-51.97 31.38,-80.21 4,-28.22 0.32,-56.69 -11.6,-81.25 -5.54,-11.55 -12.89,-22.14 -21.6,-31.62 -96.71,9.75 -193,20.5 -288.64,32.18 l -71.47,8.73 38.34,-60.12 c 11.17,-17.55 25.31,-33.18 41.23,-46.1 15.93,-12.95 33.6,-23.24 51.98,-30.97 36.88,-15.44 76.37,-20.97 114.89,-18.32 38.52,2.73 76.58,13.71 110.35,33.94 3.32,2.01 6.6,4.13 9.82,6.32 166.68,-19.84 334.65,-36.73 502.87,-50.22 67.88,-4.49 135.68,-8.99 203.38,-13.47 17,-1.11 33.9,-2.22 50.8,-3.33 l 25.4,-1.65 25.4,-1.09 c 33.9,-1.45 67.7,-2.91 101.5,-4.36 33.8,-1.45 67.6,-2.89 101.3,-4.34 16.8,-0.66 33.7,-1.59 50.5,-2.02 16.9,-0.34 33.7,-0.68 50.5,-1.03 67.3,-1.37 134.3,-2.73 201,-4.09 16.7,-0.51 33.4,-0.19 50,-0.24 16.7,0.04 33.3,0.08 49.9,0.11 33.2,0.07 66.4,0.14 99.4,0.21 16.5,0.04 33,0.07 49.5,0.11 8.3,0.02 16.5,0.03 24.7,0.05 8.2,0.01 16.4,0 24.7,0.28 32.8,0.8 65.5,1.61 98.2,2.41 32.6,0.8 65.1,1.6 97.5,2.4 32.5,0.94 64.8,1.2 96.9,3.05 64.3,3.03 128,6.03 191.2,9.01 15.8,0.75 31.6,1.49 47.3,2.23 15.7,0.86 31.4,2.12 47,3.16 31.2,2.17 62.4,4.34 93.3,6.49 30.9,2.16 61.7,4.31 92.3,6.44 15.4,1.08 30.6,2.15 45.8,3.21 15.2,1.41 30.3,2.8 45.5,4.2 60.4,5.58 120.1,11.09 179,16.53 14.7,1.37 29.4,2.73 44,4.08 14.6,1.53 29.2,3.31 43.7,4.95 29,3.34 57.7,6.65 86.3,9.94 28.6,3.29 56.9,6.56 85.1,9.8 14,1.63 28.1,3.24 42,4.85 7,0.84 14,1.54 20.9,2.48 6.9,0.96 13.8,1.91 20.8,2.87 55.1,7.62 109.4,15.13 162.7,22.49 26.7,3.69 53.1,7.34 79.2,10.96 26.1,3.97 51.9,8.3 77.4,12.37 51.1,8.25 101.1,16.33 150,24.22 49,7.42 96.5,16.86 142.9,25.3 46.4,8.59 91.6,16.96 135.5,25.09 11,2.04 21.9,4.06 32.7,6.06 10.9,1.99 21.5,4.41 32.2,6.57 21.2,4.44 42.1,8.81 62.7,13.1 41.2,8.61 81,16.94 119.4,24.98 19.3,4.02 38.1,7.97 56.7,11.85 18.4,4.13 36.5,8.18 54.2,12.16 35.5,7.89 69.4,15.77 101.7,23.23 64.6,15.11 123.1,28.8 174.9,40.94 103.4,24.13 180.4,42.11 226.7,52.93 86.1,20.05 185.5,42.74 293.8,64.98 108.4,22.19 225.7,43.74 347.6,60.33 30.4,4.59 61.2,7.77 92.1,11.47 7.8,0.91 15.5,1.81 23.3,2.72 7.7,0.89 15.5,1.47 23.3,2.22 15.6,1.43 31.2,2.87 46.8,4.31 62.5,5.64 125.5,8.88 188.4,10.23 125.8,2.65 251,-3.61 369.7,-18.79 118.7,-15.08 230.8,-38.86 330.6,-68.71 49.9,-14.85 96.7,-31.05 140.2,-47.68 43.4,-16.51 83,-34.26 119,-50.9 71.8,-33.93 128.1,-66 167.3,-88.26 9.7,-5.63 18.6,-10.31 26.3,-14.63 7.5,-4.29 14.1,-7.78 19.6,-10.4 10.9,-5.26 17.5,-7.07 19.2,-5.02 1.6,2.05 -1.7,7.92 -9.6,17.29\" />\u003c/g>\u003cg transform=\"scale(1.83517)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15449.2,3693.28 c -11,-2.44 -21.7,-4.85 -32.4,-7.23 -10.6,-2.44 -21.1,-4.74 -31.6,-6.74 -20.9,-4.18 -41.2,-8.37 -60.9,-11.75 -9.9,-1.78 -19.6,-3.52 -29.1,-5.24 -9.5,-1.57 -18.9,-3.11 -28.1,-4.62 -73.3,-11.94 -134.7,-20.12 -177.4,-25.76 -42.9,-5.56 -67.2,-8.72 -67.2,-8.72 0,0 24.5,-0.45 67.7,-1.24 43.2,-0.7 105.1,-1.6 180.2,-0.45 9.4,0.16 19,0.33 28.7,0.5 9.8,0.32 19.8,0.64 29.9,0.97 20.4,0.5 41.4,1.72 63.1,2.85 10.9,0.48 21.9,1.25 33.1,2.15 11.2,0.84 22.5,1.7 34,2.57 11.4,1 22.9,2.29 34.7,3.45 11.7,1.23 23.6,2.27 35.5,3.99 12,1.58 24.1,3.17 36.2,4.78 12.2,1.59 24.4,3.92 36.8,5.88 24.8,3.71 49.7,9.29 75,14.38 12.7,2.75 25.3,6.08 38,9.15 6.4,1.56 12.8,3.14 19.1,4.71 6.4,1.73 12.7,3.67 19.1,5.5 12.7,3.75 25.6,7.38 38.3,11.32 12.7,4.36 25.4,8.73 38.2,13.1 101.3,35.64 203,88.34 286.4,164.14 41.9,37.55 78.6,81.61 107.3,129.73 3.8,5.87 7,12.13 10.3,18.27 3.2,6.17 6.6,12.29 9.7,18.48 2.9,6.35 5.7,12.66 8.5,18.93 1.4,3.15 2.8,6.3 4.2,9.43 1.4,3.14 2.6,6.64 3.9,9.93 10.1,26.76 17.3,53.62 21.7,79.98 17.9,105.68 -3.1,202.13 -38.1,271.65 -17.2,34.93 -38.1,62.98 -56.8,83.89 -18.9,20.95 -36,34.53 -46.7,42.55 -22,15.82 -48,30.93 -84.3,42.55 -35.1,11.17 -73.8,14.76 -111.4,11.44 -75.4,-6.94 -145,-42.42 -192.3,-91.34 -11.9,-12.09 -22.3,-25.38 -31.2,-38.66 -8.8,-13.67 -16.3,-27.27 -21.8,-41.27 -11.3,-27.65 -15.3,-54.82 -13.8,-77 1.4,-22.31 8,-39.27 15.3,-49.84 7.8,-10.63 15.9,-15.15 23.9,-14.46 8,0.68 15.6,6.37 22.9,14.15 7.8,7.79 15.7,17.67 25.4,27.29 19.3,19.31 45.5,37.44 78.2,48.53 8.1,2.73 16.3,5.22 24.8,6.92 4.2,1.07 8.6,1.56 12.7,2.39 4.3,0.43 8.4,1.25 12.7,1.42 16.7,1.57 32.8,0.37 46.2,-2.24 13.3,-2.97 23.9,-7.08 31.7,-11.71 6.5,-3.85 16.8,-10.48 24,-15.84 7.2,-5.68 25.5,-16.51 45.7,-46.09 10,-14.64 19.9,-34.27 27.2,-58.29 7.3,-23.95 11.8,-52.42 11,-82.69 -0.4,-15.13 -2.3,-30.59 -5.6,-45.94 -0.5,-1.94 -0.7,-3.8 -1.4,-5.86 l -1.8,-6.19 c -1.2,-4.17 -2.4,-8.38 -3.6,-12.61 -1.5,-4.17 -3,-8.36 -4.6,-12.59 -1.5,-4.22 -2.9,-8.57 -4.9,-12.72 -14.3,-33.88 -35.1,-68.51 -62.6,-101.2 -27.2,-32.99 -60.7,-63.92 -97.7,-92.36 -18.8,-13.94 -38.1,-27.76 -58.5,-40.23 l -7.6,-4.79 -7.8,-4.51 -15.8,-9.07 c -10.5,-6.02 -20.9,-12.34 -31.9,-17.64 -10.8,-5.55 -21.6,-11.11 -32.4,-16.65 -11,-5.2 -22.2,-10.12 -33.2,-15.2 l -16.6,-7.51 c -5.7,-2.28 -11.3,-4.56 -16.9,-6.82 -11.3,-4.48 -22.5,-9.24 -33.8,-13.47 -22.7,-8.05 -45.2,-16.64 -67.9,-23.47 -11.4,-3.52 -22.6,-7.4 -33.8,-10.55 -11.4,-3.2 -22.6,-6.38 -33.7,-9.52 -11.1,-3.3 -22.3,-5.92 -33.3,-8.73 -11.1,-2.75 -22,-5.47 -32.8,-8.16\" />\u003c/g>\u003cg transform=\"scale(2.01204)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 14720.1,3157.55 c 0,0 21.1,18.41 58.4,50.81 37.2,32.32 90.6,78.7 156.2,132.96 32.8,27.1 68.7,56.15 107.4,85.94 19.3,15.05 39.4,29.95 60,45.34 20.7,15.01 41.9,30.5 63.9,45.54 43.9,30.29 90.1,60.31 138.3,88.66 48.4,28.11 98.3,55.16 149.5,77.66 25.7,11.27 51.6,21.76 77.7,30.7 26,8.92 52.3,16.57 78.4,22.69 26.1,6.23 52.2,10.37 77.9,13.11 12.9,1.53 25.7,2.07 38.4,2.76 6.2,0.07 12.4,0.14 18.6,0.2 6.2,0.15 12.4,-0.39 18.5,-0.53 49.1,-2.07 96.1,-11.93 137.4,-27.45 20.5,-8 40.1,-16.67 57.3,-27.3 2.2,-1.27 4.4,-2.46 6.6,-3.77 l 6.2,-4.15 c 4.1,-2.8 8.3,-5.31 12.2,-8.19 7.6,-5.95 15.4,-11.33 22,-17.65 14.2,-11.75 25.7,-25.06 36.2,-37.61 9.5,-12.31 17.5,-25.26 24,-38.28 13,-26.16 20.1,-52.28 23.5,-74.84 1.7,-11.31 2.4,-21.8 2.5,-31.24 0.3,-4.74 0,-9.2 0,-13.42 -0.4,-4.18 -0.4,-8.18 -0.9,-11.83 -1.4,-14.72 -3.7,-25.07 -4.9,-31.49 -2.8,-12.65 -6.2,-26.97 -12,-41.25 -2.8,-7.25 -6.1,-14.48 -10.2,-21.67 -2,-3.92 -3.8,-6.58 -5.7,-9.94 -1.1,-1.55 -2.2,-3.14 -3.3,-4.79 -1.1,-1.61 -2.4,-3.13 -3.6,-4.78 -5.1,-6.38 -11,-12.79 -17.9,-18.96 -6.9,-6.15 -14.8,-11.89 -23.3,-17.24 -17.1,-10.81 -37.1,-19.02 -57.3,-24.64 -20.2,-5.4 -40.8,-8.04 -59.9,-8.11 -9.6,-0.13 -18.7,0.59 -27.6,1.43 -8.7,1.11 -17.1,2.39 -24.9,4.12 -31.3,6.41 -54.7,17.56 -67,8.9 -5.9,-4.19 -8.4,-13.27 -5.9,-26.78 2.3,-13.46 10.3,-31.05 25.3,-49.54 7.5,-9.27 16.9,-18.4 27.8,-27.32 11.1,-8.63 23.8,-17.1 38,-24.26 28.4,-14.51 62.5,-24.62 99.3,-28.24 36.7,-3.39 76.3,-0.65 115.1,10.34 19.4,5.45 38.7,12.7 57.3,22.11 18.6,9.45 36.4,20.89 52.9,34.14 4.1,3.39 8.2,6.71 12.1,10.25 3.9,3.69 7.7,7.34 11.5,10.94 7.3,7.53 14.8,15.59 20.7,23.13 12.5,15.27 23.2,31.31 32,47.41 18,32.13 28.3,64.19 34.1,91.86 2.8,13.85 6.5,36.47 6.9,66.15 0.2,7.44 -0.2,15.24 -0.4,23.52 -0.5,8.21 -0.9,16.89 -2,25.85 -2,17.96 -5.2,37.36 -10.3,57.72 -10.3,40.69 -27.7,85.6 -56.1,130.12 -14.3,22.19 -31.4,44.23 -51.7,65.12 -20.1,19.82 -41.7,39.11 -66.2,55.6 -11.9,8.76 -24.8,16.09 -37.7,23.82 -6.5,3.74 -13.2,6.99 -19.9,10.5 -3.4,1.71 -6.8,3.43 -10.2,5.16 -3.3,1.62 -6.9,3.08 -10.3,4.62 -27.6,12.83 -56.9,22.32 -86.9,30.24 -60.1,15.25 -123.6,20.96 -187.5,16.57 -8,-0.67 -16,-0.99 -24,-2.02 -8,-0.99 -16,-1.98 -24,-2.98 -15.7,-2.58 -31.4,-5.11 -46.9,-8.7 -31.1,-6.86 -61.9,-15.45 -91.6,-26.15 -59.6,-21.18 -116,-48.72 -168.8,-79.74 -52.9,-30.81 -102.1,-65.33 -148.9,-100.18 -46.6,-35.15 -90.6,-71.46 -131.7,-107.52 -20.6,-17.94 -40.3,-36.15 -59.6,-53.8 -19,-18 -37.6,-35.41 -55.2,-52.83 -35.6,-34.54 -68.1,-67.85 -97.7,-98.77 -59.2,-61.88 -106.8,-114.21 -140.1,-150.7 -33.2,-36.56 -52,-57.33 -52,-57.33\" />\u003c/g>\u003cg transform=\"scale(1.59971)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15786.4,5508.58 c -0.2,-49.42 3.9,-94.56 9.6,-132.33 2.7,-18.9 6.3,-35.97 9.3,-50.94 3.3,-14.96 6.7,-27.8 9.2,-38.32 6.1,-20.76 9.6,-32.59 9.6,-32.59 0,0 0.7,12.22 1.9,33.67 1,10.71 2.1,23.65 3.9,38.4 2.1,14.76 4.2,31.31 7.8,49.21 6.7,35.77 17,76.85 32,119.32 14.8,42.49 34.1,86.3 56.9,128.05 22.8,41.82 49.2,81.47 76.8,116.64 27.6,35.24 56.1,66.03 82.6,91.47 6.8,6.25 13,12.52 19.4,18.13 6.4,5.65 12.4,11.06 18.3,16.17 12,9.83 22.5,19 32.2,26.3 4.8,3.82 9.1,7.31 13.1,10.43 4.2,3.17 7.9,5.97 11,8.37 6.5,4.98 11.2,9.02 14,11.54 5.5,5.07 11.4,11.63 17.2,19.43 6.2,7.44 12.4,16.17 18.5,25.65 12.7,18.55 25.4,40.38 37,62.34 5.7,11 11,22.47 15.7,33.35 4.7,10.98 8.5,22.38 11.3,32.8 5.6,21.14 6.3,41.49 -2.1,57.86 -8.4,16.38 -25.4,27.12 -48.4,32.79 -11.6,2.99 -24.1,3.97 -37.9,4.11 -13.8,0.23 -28.1,-1.37 -42.9,-3.89 -29.7,-4.98 -60,-15.44 -86.8,-28.09 -13.3,-6.51 -25.6,-13.6 -36.6,-20.65 -10.8,-7.35 -20.3,-14.71 -27.9,-21.66 -3.8,-3.45 -9.2,-9.75 -16.5,-18.15 -3.5,-4.22 -7.5,-8.96 -11.8,-14.3 -4,-5.35 -8.5,-11.31 -13.5,-17.86 -9.8,-12.73 -19.9,-28.16 -31.1,-44.9 -5.3,-8.51 -10.8,-17.49 -16.6,-26.9 -5.7,-9.31 -11,-19.38 -16.8,-29.53 -22.4,-40.99 -44.3,-88.51 -62.4,-139.47 -18.3,-50.92 -32.8,-105.31 -42.1,-159.39 -9.4,-54.05 -13.8,-107.67 -13.9,-157.06\" />\u003c/g>\u003cg transform=\"scale(1.55298)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16170,6515.34 c -25.5,1.7 -50.2,-8.78 -71.9,-25.19 -21.6,16.41 -46.3,26.89 -71.8,25.19 -75.8,-5.04 -130,-114.92 -126.9,-161.74 3.1,-46.81 173.9,-544.54 173.9,-544.54 0,0 10.6,52.78 24.8,126.08 14.3,-73.3 24.8,-126.08 24.8,-126.08 0,0 170.9,497.73 173.9,544.54 3.2,46.82 -51.1,156.7 -126.8,161.74\" />\u003c/g>\u003cg transform=\"scale(1.74416)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 15145.3,4919.02 c 1.9,3.99 3.8,8.13 5.9,12.43 1.9,4.3 4,8.75 6.6,13.14 5,8.84 10.3,18.25 15.9,28.18 1.5,2.45 2.7,5 4.3,7.45 1.6,2.44 3.2,4.9 4.9,7.4 3.3,4.96 6.7,10.05 10.1,15.24 27.7,41.2 64.9,85.79 110.9,126.17 45.9,40.46 100.4,76.58 158.6,103.09 3.6,1.68 7.2,3.51 10.9,5.08 l 11.1,4.36 22.2,8.7 c 3.6,1.56 7.4,2.77 11.1,3.88 l 11.3,3.51 c 7.5,2.34 14.9,4.67 22.4,7 7.6,1.75 15.1,3.5 22.6,5.24 l 11.2,2.63 c 3.7,0.92 7.4,1.78 11.2,2.23 7.4,1.15 14.9,2.31 22.3,3.45 3.6,0.58 7.3,1.16 10.9,1.74 3.6,0.65 7.4,0.65 11.1,1.01 58.4,5.8 114,1.49 161.7,-7.59 5.9,-1.22 11.8,-2.43 17.5,-3.61 5.7,-1.17 11.4,-2.16 16.8,-3.88 10.9,-2.99 21.3,-5.85 31.2,-8.57 19.6,-7.05 37.3,-12.14 52.2,-18.95 7.5,-3.05 14.4,-5.86 20.7,-8.4 6.3,-2.97 11.9,-5.63 16.8,-7.95 9.9,-4.75 17.6,-7.64 22.1,-9.85 9.3,-4.2 20.4,-8.22 32.9,-11.93 12,-4.65 25.5,-8.85 39.8,-13.2 6.9,-2.52 14,-4.97 21.4,-7.32 7.4,-2.38 15.1,-4.41 22.3,-7.28 14.7,-5.47 30.7,-9.64 45,-15.26 7.4,-2.59 14.9,-5.03 22.3,-7.28 1.9,-0.54 3.8,-1.1 5.6,-1.65 1.8,-0.62 3.6,-1.25 5.3,-1.88 3.5,-1.16 7,-2.33 10.5,-3.52 13.8,-4.59 28.1,-7.62 40,-10.68 24.4,-5.47 46,-5.43 59,5.28 13.1,10.72 16.1,31.55 10.7,59.57 -0.7,3.49 -1.5,7.1 -2.5,10.8 -0.9,3.7 -2.2,7.23 -3.6,10.98 -2.7,7.44 -5.9,15.23 -9.5,23.28 -1.9,4.02 -3.8,8.11 -5.9,12.25 -1,2.11 -2.1,4.19 -3.1,6.26 -1.2,2.03 -2.5,4.03 -3.6,6.02 -4.9,8.05 -10.2,16.27 -15.9,24.58 -11,17.09 -24.9,32.3 -39.1,48.12 -7,8.04 -14.7,15.01 -22.5,22.08 -7.7,7.04 -15.6,13.92 -23.4,20.57 -16.1,12.56 -32.5,23.71 -47.9,33.65 -15.9,8.98 -30.9,16.61 -44.1,22.47 -6.6,3.04 -17.9,6.35 -32.7,10.99 -7.5,2.24 -15.8,4.82 -25.1,7.34 -9.3,2.06 -19.5,4.34 -30.7,6.81 -21.9,5.39 -47.8,8.31 -75.8,12.22 -14.1,1 -28.9,2.05 -44.4,3.15 -7.6,0.7 -15.5,0.61 -23.5,0.62 -8,0 -16.1,-0.01 -24.4,-0.01 -65.9,-1.09 -139.8,-11.31 -213,-35.18 -4.6,-1.49 -9.2,-2.63 -13.8,-4.43 -4.4,-1.73 -9,-3.47 -13.5,-5.21 -9,-3.51 -18,-7.03 -27.1,-10.57 -4.5,-1.67 -8.9,-3.73 -13.3,-5.87 l -13.2,-6.28 c -8.7,-4.2 -17.5,-8.43 -26.3,-12.66 -8.4,-4.81 -16.9,-9.64 -25.4,-14.47 l -12.6,-7.26 c -4.2,-2.37 -8.3,-4.84 -12.3,-7.63 l -24.1,-16.18 -11.9,-8.08 c -3.9,-2.8 -7.6,-5.85 -11.4,-8.76 -61.1,-46.18 -112.7,-100.61 -152.6,-155.89 -40.2,-55.27 -68.4,-111.29 -87.4,-160.3 -2.2,-6.14 -4.5,-12.16 -6.7,-18.03 -1.1,-2.93 -2.2,-5.82 -3.3,-8.67 -1,-2.87 -1.8,-5.82 -2.6,-8.66 -3.4,-11.37 -6.6,-22.14 -9.6,-32.26 -1.6,-4.98 -2.6,-9.99 -3.7,-14.79 -1,-4.79 -2,-9.4 -2.9,-13.83 -1.9,-8.81 -3.7,-16.89 -5.3,-24.18 -4,-29.4 -6.4,-46.13 -6.4,-46.13 0,0 6,15.65 16.5,43.15 3.1,6.64 6.6,14 10.3,22.01\" />\u003c/g>\u003cg transform=\"scale(1.743)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16280.4,2669.73 c -1,4.03 -2.1,8 -3.2,12 -2.2,7.99 -4.2,16.01 -6.6,23.96 -5.2,15.72 -10,31.6 -16.4,46.95 -5.8,15.58 -13,30.64 -19.8,45.76 -3.7,7.48 -7.7,14.82 -11.6,22.22 -1.9,3.67 -3.8,7.45 -5.8,11 l -6.3,10.54 -12.5,21.04 -13.6,20.41 -6.8,10.16 c -2.3,3.35 -4.8,6.59 -7.2,9.88 l -14.5,19.6 c -20.4,25.39 -41.4,50.1 -64.4,72.45 -45.2,45.53 -95.4,83.81 -146.3,116.73 -51,32.93 -103.4,59.64 -154.6,82.58 -102.5,45.67 -200.8,74.88 -284.7,97.07 -84,21.79 -154.1,36.25 -202.9,46.16 -49,9.53 -76.8,14.95 -76.8,14.95 0,0 26.8,-9.09 74,-25.09 47,-16.33 114.3,-39.98 193.6,-72.29 79.1,-32.61 170.5,-73.83 260.8,-129.37 45.1,-27.81 90.1,-58.81 131.8,-94.28 41.6,-35.45 80.8,-74.53 113.7,-117.78 16.9,-21.29 31.5,-44.08 45.5,-66.92 l 9.7,-17.53 c 1.6,-2.91 3.3,-5.78 4.9,-8.73 l 4.4,-8.96 8.8,-17.82 7.8,-18.21 3.9,-9.05 c 1.3,-3 2.2,-6.01 3.4,-9.01 2.2,-6.01 4.5,-11.91 6.5,-17.91 3.7,-12.19 7.7,-24.12 10.5,-36.4 3.3,-12.07 5.2,-24.4 7.7,-36.45 0.8,-6.08 1.7,-12.15 2.5,-18.19 0.4,-3.03 0.9,-6.02 1.2,-9.03 l 0.7,-9.02 c 4.4,-47.98 -0.5,-93.83 -11.3,-133.62 -1.6,-4.86 -3.2,-9.69 -4.7,-14.49 -0.8,-2.39 -1.5,-4.81 -2.3,-7.14 l -2.9,-6.81 c -1.9,-4.5 -3.7,-8.97 -5.6,-13.42 -2.1,-4.2 -4.3,-8.38 -6.4,-12.53 l -3.1,-6.2 -3.6,-5.76 c -2.4,-3.84 -4.8,-7.65 -7,-11.43 -2.7,-3.51 -5.3,-6.99 -7.9,-10.46 -2.5,-3.43 -5,-7.1 -7.5,-9.64 -19.7,-22.63 -45.2,-39.52 -70.2,-50.51 -25.2,-11.08 -49.7,-16.21 -70,-17.83 -10.2,-0.7 -19.4,-0.52 -27.5,-0.04 -8,0.78 -15.1,1.65 -20.9,3.02 -11.9,2.43 -19.5,5.53 -24.3,7.02 -9.4,3.35 -19.4,7.28 -29.9,13.07 -2.3,1.58 -5.6,3.28 -7,4.28 -2,0.92 -3.8,2.38 -5.9,3.66 -3.8,3.01 -8.1,6.43 -12.2,11.34 -4.1,4.93 -8.3,10.82 -12,17.86 -3.7,7.13 -7,15.19 -9.7,23.93 -2.7,8.79 -4.6,18.17 -6.1,27.83 -1.3,9.67 -1.7,19.47 -1.7,29.27 0,9.78 1,19.26 2.2,28.62 1.5,9.09 3.3,18.08 5.8,26.39 4.8,16.77 11.7,31.28 19.5,44.15 7.8,12.8 16.8,23.67 23.8,33.42 7.1,9.44 11.9,18.36 11.1,26.82 -0.9,8.3 -7.8,15.92 -21.6,21.37 -13.6,5.04 -34.6,7.22 -59.9,1.42 -25.2,-5.7 -54.4,-19.78 -80.4,-42.57 -13.2,-11.3 -25.3,-24.67 -36.6,-39.55 -10.9,-14.98 -21,-31.47 -29.3,-49.25 -8.2,-17.8 -15.2,-36.78 -20.2,-56.72 -4.9,-19.94 -8.1,-40.77 -9.3,-62.22 -0.9,-21.46 0.3,-43.5 3.8,-65.64 3.7,-22.15 10.1,-44.37 18.9,-65.87 8.9,-21.54 21,-42.1 35,-60.88 13.9,-18.67 31.4,-35.66 46.3,-48.17 31.5,-26.05 65.5,-43.44 95.4,-53.8 15,-5.02 39.7,-12.23 72.3,-15.61 16.3,-1.85 34.5,-2.41 54.1,-1.82 19.7,0.86 40.9,3.1 63,7.39 44.2,8.8 92.3,25.64 139.7,54.2 47.3,28.52 94.6,68.9 131.4,124.88 4.8,7.02 8.5,13.85 12.4,20.8 3.9,6.95 7.9,13.92 11.6,21.03 3.3,7.28 6.7,14.63 10,22.02 1.6,3.69 3.3,7.41 5,11.13 1.4,3.8 2.7,7.61 4.2,11.44 2.7,7.66 5.4,15.37 8.1,23.12 2.3,7.84 4.3,15.76 6.4,23.7 1.1,3.97 2.2,7.94 3.2,11.94 0.9,4.01 1.5,8.04 2.3,12.07 1.5,8.06 3,16.16 4.5,24.32 9.2,65.24 6.4,132.34 -7.8,196.9 l -2.6,12.15\" />\u003c/g>\u003cg transform=\"scale(1.63655)\" >\u003cpath style=\"fill:#2a2926;fill-opacity:1;fill-rule:nonzero;stroke:none\" d=\"m 16277.5,2093.66 c -7.1,35.1 -17.1,74.59 -29.7,117.34 -12.6,42.78 -28.5,88.61 -47.6,136.35 -37.9,95.51 -89.1,198.35 -152.1,299.64 -7.7,12.84 -15.9,25.08 -24,37.5 -8.1,12.4 -16.2,24.86 -24.4,37.38 -16.6,24.78 -33.8,49.28 -50.8,74.05 -17.5,24.28 -34.9,48.85 -52.6,73 -17.8,24 -35.4,48.29 -53.4,71.94 -71.3,95.12 -142.6,187.19 -206.2,274.6 -63.8,87.29 -119.5,170.17 -163.3,243.42 -5.5,9.17 -10.8,18.15 -16,26.92 -5.3,8.78 -10.4,17.33 -14.9,25.91 -9.3,17.06 -18.1,33.22 -26.4,48.41 -4.3,7.55 -8,15.04 -11.5,22.3 -3.5,7.25 -7,14.23 -10.3,20.94 -6.6,13.44 -12.6,25.78 -18.1,36.92 -19.8,45.55 -31.1,71.44 -31.1,71.44 0,0 7.5,-27.33 20.6,-75.42 3.9,-11.88 8.1,-25.04 12.8,-39.38 2.3,-7.2 4.8,-14.67 7.3,-22.45 2.5,-7.79 5.1,-15.86 8.3,-24 6.1,-16.43 12.6,-33.93 19.5,-52.39 3.3,-9.32 7.2,-18.63 11.2,-28.19 4,-9.57 8.1,-19.38 12.2,-29.4 33.6,-80.07 78.1,-171.94 129.7,-268.74 51.6,-96.89 109.9,-198.88 166.9,-301.72 14.4,-25.71 28.2,-51.53 42.3,-77.27 13.9,-25.77 27.3,-51.62 40.9,-77.24 13,-25.81 26.1,-51.37 38.6,-76.86 6.1,-12.79 12.2,-25.52 18.2,-38.18 6,-12.65 12.1,-25.23 17.5,-37.65 44.7,-99.39 78,-197.17 100.3,-284.5 11.3,-43.67 20,-84.74 26.2,-122.24 6.4,-37.49 10.9,-71.37 13.4,-100.84 5.6,-58.95 5.6,-100.1 6.6,-118.49 1.6,-36.78 5.3,-84.66 6.4,-136.24 1.4,-51.64 -0.7,-106.73 -5.3,-158.62 -4.6,-51.88 -12.3,-100.38 -16.2,-138.77 -1,-9.56 -1.3,-18.72 -1.7,-26.85 -0.4,-8.13 -0.2,-15.58 0.6,-22.24 1.6,-13.2 5.6,-23.1 13.1,-28.17 7.5,-5.07 17.9,-5.01 31,-0.37 6.5,2.32 13.7,5.81 21.4,10.33 7.7,4.58 15.5,10.57 24,17.41 33.5,27.44 71.6,73.51 102.8,131.02 31.3,57.28 55.9,125.4 69.1,190.67 13.5,65.29 17.2,127.27 15.1,173.69 -1.2,23.15 -5.9,74.93 -20.4,145.04\" />\u003c/g>\u003c/g>\u003c/g>\u003c/svg>"}</script><script>(() => {
+    "use strict";
+
+    const css = `
+  :where(.doc) { box-sizing: border-box; width: var(--page-width, 100%); max-width: 100%; margin-inline: auto;
+    min-height: var(--page-min, min(60vh, 28rem)); font-family: var(--doc-font, Georgia, serif); font-weight: 400; line-height: 1.7;
+    font-kerning: normal; font-variant-ligatures: common-ligatures; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased; orphans: 2; widows: 2;
+    padding: var(--page-top, 20mm) min(var(--page-right, 20mm), 6vw) var(--page-bottom, 20mm) min(var(--page-left, 20mm), 6vw); }
+  .doc p { margin: 0; }
+  .doc p[data-label]::before { content: attr(data-label) " "; font-size: var(--prefix-size);
+    font-weight: var(--prefix-weight); font-style: var(--prefix-style); text-transform: var(--prefix-case); text-decoration: var(--prefix-deco, none);
+    color: var(--prefix-color, inherit); }
+  .doc p[data-label][data-label-break]::before { content: attr(data-label); display: block; }
+  .doc p:has(> br:only-child), .doc p[data-label-break] { line-height: 1.3; }
+  .doc p[data-break] { break-before: page; }
+  @media print {
+    .doc p[data-break] { padding-top: 0 !important; margin-top: 0 !important; }
+    .doc-breakmark { display: none; }
+  }
+  .doc p[data-deco]::after { content: attr(data-deco); font-size: var(--deco-size, 1em); font-weight: var(--deco-weight, 400);
+    font-style: normal; text-indent: 0; text-transform: none; white-space: pre; }
+  .doc p[data-deco-pos="start"] { position: relative; }
+  .doc p[data-deco-pos="start"]::after { position: absolute; top: 0; left: var(--deco-margin, 0px); }
+  .doc p[data-deco-pos="end"]::after { margin-left: var(--deco-gap, .4em); }
+  .doc p[data-deco-icon]::after { content: ""; display: inline-block; width: var(--deco-size, 1em); height: var(--deco-size, 1em);
+    vertical-align: -.15em; margin-left: var(--deco-gap, .4em); text-indent: 0; background-color: currentColor;
+    -webkit-mask: var(--deco-icon) center / contain no-repeat; mask: var(--deco-icon) center / contain no-repeat; }
+  .doc p[data-deco-icon][data-deco-pos="start"] { position: relative; }
+  .doc p[data-deco-icon][data-deco-pos="start"]::after { position: absolute; left: var(--deco-margin, 0px);
+    top: calc(var(--deco-size, 1em) * .315); margin-left: 0; vertical-align: baseline; }
+  .doc p[data-trail]:not([data-deco]):not([data-deco-icon])::after { content: ""; display: inline-block; width: 0; margin-left: calc(var(--trail, 0px) * -1); }
+  .doc p[data-centered] { text-align: center !important; text-indent: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .doc p[data-poem] { width: fit-content; min-width: 2ch; max-width: var(--poem-max, 100%); margin-left: auto !important; margin-right: auto !important; text-indent: 0 !important; }
+  .doc p[data-centered][data-drop]::first-letter { float: none; }
+  .doc p[data-cap-first]::first-letter { text-transform: uppercase; }
+  .doc p[data-cap]::first-letter { font-size: var(--cap-size); }
+  .doc p[data-cap][data-drop]::first-letter { float: left; line-height: 1; padding-right: .12em; }
+  .doc ::selection { background: color-mix(in srgb, var(--con, #4a90d9) 45%, transparent); }
+  .doc [data-nid]:not([data-flat]) { border-bottom: 1px dotted currentColor; }
+  .doc [data-link] { color: var(--link, #2b6cb0); }
+  .doc a[data-link] { cursor: pointer; }
+  .doc [data-link].ctrl-open, .ctrl-down .doc [data-link] { cursor: pointer; }
+  .doc [data-nid][data-sign-icon][data-n]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: 1px;
+    background-color: currentColor; -webkit-mask: var(--note-icon) center / contain no-repeat; mask: var(--note-icon) center / contain no-repeat; }
+  .doc [data-nid][data-n]::after { content: attr(data-n); font-size: .65em; font-weight: 700; line-height: 0;
+    vertical-align: super; margin-left: 1px; font-style: normal; color: inherit; user-select: none; }
+  :where(.doc-foot, .doc-pagefoot) { box-sizing: border-box; width: var(--page-width, 100%); max-width: 100%; margin: var(--note-space, 12px) auto 0;
+    padding: 0 min(var(--page-right, 20mm), 6vw) 1rem min(var(--page-left, 20mm), 6vw); font-family: var(--doc-font, inherit);
+    font-size: var(--note-size, 14px); font-weight: var(--note-weight, 400); font-style: var(--note-style, normal);
+    text-decoration: var(--note-deco, none); color: var(--note-color, inherit); line-height: var(--note-line, 1.5);
+    text-transform: var(--note-case, none); }
+  :where(.doc-foot, .doc-pagefoot)::before { content: ""; display: block; width: var(--note-sep-w, 100%); margin-bottom: .5rem;
+    border-top: var(--note-sep-border, 1px solid color-mix(in srgb, var(--text) 25%, transparent)); }
+  .doc-foot[hidden] { display: none; }
+  .doc-pagenotes { position: absolute; z-index: 1; height: 0; pointer-events: none; }
+  .doc-pagenotes > .doc-pagefoot { position: absolute; left: 0; width: 100%; margin: 0; padding-bottom: 0; pointer-events: auto; }
+  .doc-pagenotes > .doc-breakmark { position: absolute; left: 0; width: 100%; height: 0; border-top: 1px dashed color-mix(in srgb, var(--text) 40%, transparent); }
+  .doc-breakmark::after { content: "Ngắt trang"; position: absolute; right: .5rem; top: 0; transform: translateY(-50%); padding: 0 .375rem;
+    background: var(--card, var(--bg)); font: 11px/1.4 system-ui, sans-serif; color: var(--muted); }
+  .doc-pagefoot[data-probe] { top: 0; visibility: hidden; pointer-events: none; }
+  .note-item { display: flex; align-items: flex-start; gap: .25rem; margin-top: var(--note-gap, 2px); }
+  .note-item:first-child { margin-top: 0; }
+  .note-no { flex: none; min-width: var(--note-mark-width, 24px); padding: 0; border: 0; background: none; color: var(--note-mark-color, inherit);
+    font: inherit; font-weight: var(--note-mark-weight, 700); font-style: var(--note-mark-style, inherit); font-size: var(--note-mark-size, inherit);
+    text-decoration: var(--note-mark-deco, none); text-align: left; cursor: pointer; }
+  .note-glyph { display: inline-block; width: 1em; height: 1em; vertical-align: middle; background-color: currentColor; }
+  .note-body { min-width: 0; flex: 1; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit;
+    text-align: var(--note-align, left); overflow-wrap: break-word; }
+  .note-body, .note-text { white-space: pre-wrap; }
+  .note-text { border-radius: 3px; outline: none; }
+  .note-text[contenteditable="true"] { cursor: text; min-width: 1ch; }
+  .note-text[contenteditable="true"]:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+  .note-text[contenteditable="true"]:focus { background: color-mix(in srgb, var(--text) 10%, transparent); box-shadow: 0 0 0 1px var(--hl, currentColor); }
+  .note-words[title] { cursor: pointer; }
+  .note-words { font-weight: var(--note-words-weight, 700); font-style: var(--note-words-style, inherit); text-decoration: var(--note-words-deco, inherit);
+    color: var(--note-words-color, inherit); display: var(--note-words-display, inline); }
+  .note-no:focus-visible, .note-body:focus-visible { outline: 2px solid var(--hl, currentColor); }
+  `;
+    try {
+      // Bản xuất đã có sẵn CSS này trong <head> (id docview-style) nên không chèn lần hai.
+      if (!document.getElementById("docview-style")) {
+        const tag = document.createElement("style");
+        tag.id = "docview-style";
+        tag.textContent = css;
+        document.head.append(tag);
+      }
+    } catch (error) {
+      console.warn("DocView: không chèn được CSS", error);
+    }
+
+    const page = (style, p) => {
+      if (window.DocSchema) {
+        for (const [name, value] of Object.entries(window.DocSchema.pageVars(p))) {
+          if (value == null) style.removeProperty(name);
+          else style.setProperty(name, value);
+        }
+        return;
+      }
+      const num = (key, fallback, min, max) => {
+        const n = Number(p?.[key]);
+        return p?.[key] == null || p[key] === "" || !Number.isFinite(n) ? fallback : Math.min(max, Math.max(min, n));
+      };
+      const set = (name, value) => (value == null ? style.removeProperty(name) : style.setProperty(name, value));
+      const size = ["auto", "a4", "a5", "custom"].includes(p?.size) ? p.size : "a4";
+      const width = { a4: 210, a5: 148, custom: num("width", 210, 80, 420) }[size];
+      set("--page-width", width && `${width}mm`);
+      set("--page-min", width && "100vh");
+      for (const [side, fallback] of [["top", 20], ["bottom", 20], ["left", 20], ["right", 20]]) {
+        set(`--page-${side}`, `${num(side, fallback, 0, 80)}mm`);
+      }
+      set("--note-size", `${num("noteSize", 14, 8, 96)}px`);
+    };
+
+    const CASE = { upper: "uppercase", lower: "lowercase", title: "capitalize" };
+
+    const label = (p, fmt, text) => {
+      if (text && fmt) {
+        const own = fmt.prefixOwn === true;
+        const caps = own ? fmt.prefixCaps : fmt.caps;
+        p.dataset.label = text;
+        p.style.setProperty("--prefix-size", `${(own && fmt.prefixSize) || fmt.size || 18}px`);
+        p.style.setProperty("--prefix-weight", (own ? fmt.prefixBold : fmt.bold) ? "800" : "400");
+        p.style.setProperty("--prefix-style", (own ? fmt.prefixItalic : fmt.italic) ? "italic" : "normal");
+        p.style.setProperty("--prefix-case", CASE[caps] ?? "none");
+        p.style.setProperty("--prefix-deco", (own ? fmt.prefixUnderline : fmt.underline) ? "underline" : "none");
+        if (own && fmt.prefixColor) p.style.setProperty("--prefix-color", fmt.prefixColor);
+        else p.style.removeProperty("--prefix-color");
+        if (fmt.prefixBreak) p.dataset.labelBreak = "1";
+        else delete p.dataset.labelBreak;
+      } else if (p.dataset.label) {
+        delete p.dataset.label;
+        delete p.dataset.labelBreak;
+        for (const name of ["size", "weight", "style", "case", "deco", "color"]) p.style.removeProperty(`--prefix-${name}`);
+      }
+    };
+
+    const PARA = {
+      style: ["paddingLeft", "marginTop", "marginBottom", "lineHeight", "paddingTop", "backgroundImage", "backgroundPosition", "backgroundRepeat", "backgroundSize"],
+      vars: ["--deco-size", "--deco-weight", "--deco-margin", "--deco-gap", "--deco-icon"],
+      data: ["deco", "decoPos", "decoIcon", "capFirst", "pb"]
+    };
+    const para = (p, fmt) => {
+      for (const name of PARA.style) p.style[name] = "";
+      for (const name of PARA.vars) p.style.removeProperty(name);
+      for (const name of PARA.data) delete p.dataset[name];
+      if (!fmt || !window.DocSchema?.formatRender) return;
+      const part = window.DocSchema.formatRender(fmt);
+      Object.assign(p.style, part.style);
+      for (const [name, value] of Object.entries(part.vars ?? {})) p.style.setProperty(name, value);
+      Object.assign(p.dataset, part.data);
+    };
+
+    /**
+     * Chú giải: gom các chữ cùng data-nid thành một chú giải (đánh số tự động như editor: ký hiệu riêng và biểu tượng không chiếm số thứ tự).
+     * block là đoạn chứa chữ cuối cùng của chú giải, tức nơi hiện số; chú giải cuối trang nằm ở trang của đoạn này.
+     */
+    const notesOf = root => {
+      const groups = new Map();
+      for (const node of root.querySelectorAll("[data-nid]")) {
+        if (!groups.has(node.dataset.nid)) groups.set(node.dataset.nid, []);
+        groups.get(node.dataset.nid).push(node);
+      }
+      let count = 0;
+      return [...groups].map(([id, nodes]) => {
+        const first = nodes[0];
+        const sign = first.dataset.sign || "";
+        const iconName = first.dataset.signIcon || "";
+        let block = nodes[nodes.length - 1];
+        while (block && block.parentElement !== root) block = block.parentElement;
+        const item = {
+          id, nodes, block, sign,
+          icon: iconName ? first.style.getPropertyValue("--note-icon") : "",
+          n: sign || iconName ? null : ++count,
+          words: nodes.map(node => node.textContent).join("").replace(/\u200b/g, "").trim(),
+          text: first.dataset.note ?? "",
+          rich: first.dataset.noteRich ?? ""
+        };
+        const last = nodes[nodes.length - 1];
+        const mark = sign || (iconName ? "icon" : String(item.n));
+        for (const node of nodes) {
+          if (node === last) { if (node.dataset.n !== mark) node.dataset.n = mark; } else if (node.dataset.n !== undefined) delete node.dataset.n;
+        }
+        return item;
+      });
+    };
+
+    /** Nội dung chú giải: noteRich (JSON [[chữ, "biu", màu]...]) dựng thành các span có định dạng; không có hoặc hỏng thì dùng chữ thuần. */
+    /** Xuống dòng trong chú giải là thẻ <br> (để gõ được trong vùng sửa trực tiếp); dòng cuối trống cần thêm một <br> giữ chỗ thì mới hiện. */
+    const withBreaks = chars => {
+      const out = [];
+      chars.split("\n").forEach((part, i) => {
+        if (i) out.push(document.createElement("br"));
+        if (part) out.push(document.createTextNode(part));
+      });
+      return out;
+    };
+    const richNodes = (rich, text) => {
+      let list = null;
+      try { list = rich ? JSON.parse(rich) : null; } catch { list = null; }
+      const nodes = !Array.isArray(list) || !list.length
+        ? withBreaks(text ?? "")
+        : list.filter(item => Array.isArray(item) && typeof item[0] === "string").flatMap(([chars, flags = "", color = ""]) => {
+          if (!flags && !color) return withBreaks(chars);
+          const span = document.createElement("span");
+          span.append(...withBreaks(chars));
+          if (String(flags).includes("b")) span.style.fontWeight = "700";
+          if (String(flags).includes("i")) span.style.fontStyle = "italic";
+          if (String(flags).includes("u")) span.style.textDecoration = "underline";
+          if (/^#[0-9a-f]{6}$/i.test(color)) span.style.color = color;
+          return [span];
+        });
+      if (nodes.at(-1)?.nodeName === "BR") nodes.push(document.createElement("br"));
+      return nodes;
+    };
+
+    /** Một dòng chú giải: số/ký hiệu/biểu tượng + chữ được chú giải + nội dung. Dùng chung cho cuối tài liệu, cuối trang và bản xuất. */
+    const noteRow = (item, { editable = false } = {}) => {
+      const row = document.createElement("div");
+      row.className = "note-item";
+      row.dataset.noteId = item.id;
+      const no = document.createElement("button");
+      no.type = "button";
+      no.className = "note-no";
+      no.title = "Đi tới chữ được chú giải";
+      if (item.icon) {
+        const glyph = document.createElement("span");
+        glyph.className = "note-glyph";
+        glyph.style.webkitMask = glyph.style.mask = `${item.icon} center / contain no-repeat`;
+        no.append(glyph);
+      } else {
+        no.textContent = item.sign || (item.n ? `${item.n}.` : "•");
+      }
+      const body = document.createElement("div");
+      body.className = "note-body";
+      const words = document.createElement("strong");
+      words.className = "note-words";
+      words.textContent = `${item.words}: `;
+      if (editable) words.title = "Đi tới chữ được chú giải";
+      const text = document.createElement("span");
+      text.className = "note-text";
+      text.append(...richNodes(item.rich, item.text));
+      if (editable) {
+        // Sửa trực tiếp ngay trên chú giải; Ctrl + bấm mở hộp chú giải (ký hiệu, biểu tượng, xóa).
+        text.contentEditable = "true";
+        text.spellcheck = false;
+        text.setAttribute("role", "textbox");
+        text.setAttribute("aria-label", "Nội dung chú giải (gõ để sửa trực tiếp)");
+        text.title = "Gõ để sửa trực tiếp. Ctrl + bấm: mở hộp chú giải";
+      }
+      body.append(words, text);
+      row.append(no, body);
+      return row;
+    };
+
+    /** Lớp chứa chú giải cuối trang: nằm ngay sau vùng nội dung, đặt tuyệt đối trùng khung vùng nội dung. */
+    const LAYERS = new WeakMap();
+    const layerOf = root => {
+      let layer = LAYERS.get(root);
+      if (!layer || !layer.isConnected) {
+        layer = document.createElement("div");
+        layer.className = "doc-pagenotes";
+        root.after(layer);
+        LAYERS.set(root, layer);
+        const parent = root.parentElement;
+        if (parent && getComputedStyle(parent).position === "static") parent.style.position = "relative";
+      }
+      Object.assign(layer.style, { left: `${root.offsetLeft}px`, top: `${root.offsetTop}px`, width: `${root.offsetWidth}px` });
+      return layer;
+    };
+
+    /**
+     * Đo chiều cao từng chú giải ở đúng bề rộng trang để phân trang chừa chỗ: cost(đoạn) = chiều cao các chú giải nằm ở đoạn đó,
+     * overhead = phần cố định của khung (đường kẻ và khoảng cách), gap = khoảng cách giữa hai chú giải.
+     */
+    const measureNotes = (root, list, editable) => {
+      const layer = layerOf(root);
+      const probe = document.createElement("div");
+      probe.className = "doc-pagefoot";
+      probe.setAttribute("data-probe", "");
+      const rows = list.map(item => noteRow(item, { editable }));
+      probe.append(...rows);
+      layer.append(probe);
+      const heights = rows.map(row => row.getBoundingClientRect().height);
+      const gap = parseFloat(getComputedStyle(probe).getPropertyValue("--note-gap")) || (rows.length > 1 ? parseFloat(getComputedStyle(rows[1]).marginTop) || 0 : 0);
+      const sum = heights.reduce((a, b) => a + b, 0) + gap * Math.max(0, rows.length - 1);
+      const overhead = Math.max(0, probe.getBoundingClientRect().height - sum);
+      probe.remove();
+      const byBlock = new Map();
+      list.forEach((item, i) => {
+        if (!item.block) return;
+        if (!byBlock.has(item.block)) byBlock.set(item.block, []);
+        byBlock.get(item.block).push(i);
+      });
+      const cost = node => {
+        const at = byBlock.get(node);
+        return at ? at.reduce((a, i) => a + heights[i], 0) + gap * (at.length - 1) : 0;
+      };
+      return { cost, gap, overhead, rowsOf: node => (byBlock.get(node) ?? []).map(i => rows[i]) };
+    };
+
+    const MM = 96 / 25.4;
+    /**
+     * Chiều rộng trang theo khổ giấy (A4, A5, tùy chỉnh), còn chiều dài một trang bằng chiều cao màn hình đang xem.
+     * Thanh địa chỉ trên điện thoại co giãn làm chiều cao đổi vài chục px nên chỉ nhận chiều cao mới khi lệch hơn 150 px hoặc đổi chiều rộng (xoay máy).
+     */
+    const SCREEN = { height: 0, width: 0 };
+    const pageHeight = () => {
+      const height = Math.round(window.innerHeight);
+      const width = Math.round(window.innerWidth);
+      if (!SCREEN.height || width !== SCREEN.width || Math.abs(height - SCREEN.height) > 150) Object.assign(SCREEN, { height, width });
+      return SCREEN.height;
+    };
+
+    /**
+     * Phân trang: đoạn không còn vừa trang được đẩy cả đoạn sang trang sau bằng margin-top (data-pb giữ giá trị gốc).
+     * Số trang nằm trong lề dưới của mỗi trang. Ảnh phân trang (danh mục DIVIDERS; ảnh cổ điển dùng biến --divider trong theme.css) hiện ở lề trên hoặc lề dưới
+     * của trang theo data-img-top / data-img-bottom của đoạn mở trang (chọn ở cụm tùy chỉnh trang).
+     * Đoạn mở trang có data-vcenter thì cả trang đó được căn giữa theo cả chiều ngang lẫn dọc (chỉ trang ấy; chỉ đổi cách hiển thị qua data-centered, định dạng không bị sửa). Số trang và ảnh đều là ảnh nền.
+     * Lề trên/dưới tối thiểu khi bật được chốt ở Core.model.cleanPage.
+     * Chỉ sang trang ở đoạn có dấu ngắt trang (data-break); nội dung dài hơn một màn hình thì trang đó dài thêm, không tự ngắt.
+     */
+    const DIVIDER = { url: 'var(--divider, url("./assets/section-divider-light.svg"))', ratio: 5546 / 1100, mm: 35 };
+    const svgUrl = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}<\/svg>`)}")`;
+    /**
+     * Ảnh phân trang để chọn ở cụm tùy chỉnh trang. image(màu) trả về giá trị CSS url(...); ratio = rộng / cao; mọi ảnh rộng DIVIDER.mm (thu lại nếu lề hẹp hơn).
+     * Mã ảnh (id) được lưu ở đoạn mở trang (imgTop / imgBottom), nên không đổi id khi sửa danh sách.
+     */
+    const DIVIDERS = [
+      { id: "classic", name: "Cổ điển", ratio: DIVIDER.ratio, image: () => DIVIDER.url },
+      { id: "line", name: "Đường kẻ", ratio: 40, image: c => svgUrl(400, 10, `<line x1="0" y1="5" x2="400" y2="5" stroke="${c}" stroke-width="1"/>`) },
+      { id: "dots", name: "Ba chấm", ratio: 10, image: c => svgUrl(100, 10, [20, 50, 80].map(x => `<circle cx="${x}" cy="5" r="2.5" fill="${c}"/>`).join("")) },
+      { id: "diamond", name: "Đường kẻ và hình thoi", ratio: 20,
+        image: c => svgUrl(200, 10, `<line x1="0" y1="5" x2="88" y2="5" stroke="${c}"/><line x1="112" y1="5" x2="200" y2="5" stroke="${c}"/><path d="M100 0 L106 5 L100 10 L94 5 Z" fill="${c}"/>`) },
+      { id: "wave", name: "Sóng", ratio: 20,
+        image: c => svgUrl(200, 10, `<path d="M0 5 Q12.5 -1 25 5 T50 5 T75 5 T100 5 T125 5 T150 5 T175 5 T200 5" fill="none" stroke="${c}"/>`) },
+      { id: "stars", name: "Ba dấu sao", ratio: 10,
+        image: c => svgUrl(100, 10, `<text x="50" y="9" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="${c}">✻ ✻ ✻<\/text>`) }
+    ];
+    const DIVIDER_BY_ID = new Map(DIVIDERS.map(item => [item.id, item]));
+    const NUMBER = { space: 4 };
+    const BACKGROUND = ["backgroundImage", "backgroundPosition", "backgroundRepeat", "backgroundSize"];
+
+    const PAGES = new WeakMap();
+    const clearPages = root => {
+      PAGES.delete(root);
+      for (const node of root.querySelectorAll(":scope > [data-pb]")) {
+        node.style.marginTop = node.dataset.pb;
+        delete node.dataset.pb;
+      }
+      root.style.minHeight = "";
+      for (const name of BACKGROUND) root.style[name] = "";
+    };
+    /**
+     * Đẩy các đoạn sang trang; trả về đầu mỗi trang mới, từng trang (đoạn mở trang, đầu và cuối nội dung) và cuối nội dung.
+     * lifts (đoạn mở trang -> px) là khoảng đẩy xuống để căn giữa trang đó; chỉ dùng ở lượt đo thứ hai vì nó không làm đổi chỗ ngắt trang.
+     */
+    const flow = (root, { top, gap, height, room, notes }, lifts) => {
+      const breaks = [];
+      const spans = [];
+      let start = top;
+      let end = null;
+      let opener = null;
+      // reserve: chiều cao chú giải cuối trang đã giữ chỗ ở trang hiện tại (gồm cả phần cố định của khung).
+      let reserve = 0;
+      let nodes = [];
+      for (const node of root.children) {
+        if (!node.offsetParent) continue;
+        const measure = () => node.getBoundingClientRect().top - root.getBoundingClientRect().top;
+        let y = measure();
+        const size = node.getBoundingClientRect().height;
+        const lift = lifts?.get(node) ?? 0;
+        if (opener === null) opener = node;
+        const own = notes ? notes.cost(node) : 0;
+        const extra = own ? own + (reserve ? notes.gap : notes.overhead) : 0;
+        const moved = end !== null && Boolean(node.dataset.break);
+        if (moved || (lift && end === null)) {
+          const target = (moved ? Math.max(start + height, end + reserve + gap) : y) + lift;
+          node.dataset.pb = node.style.marginTop;
+          let margin = parseFloat(getComputedStyle(node).marginTop) || 0;
+          for (let i = 0; i < 2 && Math.abs(target - y) >= 1; i++) {
+            margin += target - y;
+            node.style.marginTop = `${margin}px`;
+            y = measure();
+          }
+          if (moved) {
+            spans.push({ opener, start, end, reserve, nodes, room });
+            start = y - lift;
+            opener = node;
+            breaks.push({ start, node });
+            reserve = 0;
+            nodes = [];
+          }
+        }
+        reserve += moved ? (own ? own + notes.overhead : 0) : extra;
+        nodes.push(node);
+        end = y + size;
+      }
+      if (opener) spans.push({ opener, start, end, reserve, nodes, room });
+      return { breaks, spans, start, end: end ?? top, reserve };
+    };
+
+    /** Vạch "Ngắt trang" chỉ hiện trong vùng soạn thảo, không có ở bản xuất. */
+    const breakMark = (root, y) => {
+      if (!root.hasAttribute("contenteditable")) return;
+      const mark = document.createElement("div");
+      mark.className = "doc-breakmark";
+      mark.style.top = `${Math.round(y)}px`;
+      layerOf(root).append(mark);
+    };
+
+    const drawPages = (root, p) => {
+      const box = root.getBoundingClientRect();
+      const height = pageHeight();
+      if (!(height > 100) || !box.width) return;
+      const css = getComputedStyle(root);
+      const top = parseFloat(css.paddingTop) || 0;
+      const bottom = parseFloat(css.paddingBottom) || 0;
+      const sizes = { top, height, gap: top + bottom, room: Math.max(height - top - bottom, 100) };
+      // Chú giải cuối trang: đo trước để mỗi trang chừa chỗ cho chú giải của những đoạn nằm trên trang đó.
+      const noteList = p.notePlace === "page" ? notesOf(root) : [];
+      if (noteList.length) sizes.notes = measureNotes(root, noteList, root.hasAttribute("contenteditable"));
+
+      // Tài liệu chia phần: đo cả tài liệu một lần để số trang của phần đang xem nối tiếp các phần trước.
+      let first = 1;
+      const hidden = [...root.querySelectorAll(":scope > [data-hide]")];
+      if (hidden.length) {
+        const shown = [...root.children].find(node => !node.hasAttribute("data-hide"));
+        for (const node of hidden) node.removeAttribute("data-hide");
+        first += flow(root, sizes).breaks.filter(b => b.node === shown || b.node.compareDocumentPosition(shown) & Node.DOCUMENT_POSITION_FOLLOWING).length;
+        clearPages(root);
+        for (const node of hidden) node.setAttribute("data-hide", "");
+      }
+
+      let run = flow(root, sizes);
+      // Căn ngang trước rồi đo lại, vì bỏ thụt lề có thể làm đổi số dòng.
+      if (run.spans.some(span => span.opener.dataset.vcenter)) {
+        const openers = new Set(run.spans.map(span => span.opener));
+        let on = false;
+        for (const node of root.children) {
+          if (!node.offsetParent) continue;
+          if (openers.has(node)) on = Boolean(node.dataset.vcenter);
+          if (on) node.setAttribute("data-centered", "");
+        }
+        clearPages(root);
+        trail(root);
+        run = flow(root, sizes);
+      }
+      const lifts = new Map();
+      for (const span of run.spans) {
+        if (!span.opener.dataset.vcenter) continue;
+        const first = span.opener.getBoundingClientRect().top - root.getBoundingClientRect().top;
+        const height = span.end - first;
+        // Căn theo phần nhìn thấy: cách đoạn trên của đoạn mở trang không làm lệch tâm.
+        const available = span.room - (span.reserve || 0);
+        const lift = height < available ? span.start + (available - height) / 2 - first : 0;
+        if (Math.abs(lift) >= 1) lifts.set(span.opener, lift);
+      }
+      if (lifts.size) {
+        clearPages(root);
+        run = flow(root, sizes, lifts);
+      }
+      const { breaks, start, end } = run;
+      const last = Math.round(Math.max(start - top + height, end + run.reserve + bottom));
+
+      // Ảnh nằm trọn trong lề của nó: cỡ mặc định DIVIDER.mm, tự thu lại nếu lề hoặc trang hẹp hơn.
+      const inner = box.width - (parseFloat(css.paddingLeft) || 0) - (parseFloat(css.paddingRight) || 0);
+      // Ảnh phân trang của từng lề lưu ở đoạn mở trang (data-img-top: lề trên của trang đó, data-img-bottom: lề dưới). 
+      const visible = [...root.children].filter(node => node.offsetParent);
+      const openers = [visible[0], ...breaks.map(b => b.node)];
+      const layers = [];
+      const place = (id, room, edge) => {
+        const item = DIVIDER_BY_ID.get(id);
+        if (!item) return;
+        const width = Math.floor(Math.max(0, Math.min(DIVIDER.mm * MM, inner, (room - NUMBER.space * 2) * item.ratio)));
+        const height = Math.floor(width / item.ratio);
+        if (width > 0 && height > 0) layers.push({ image: item.image(css.color), size: { width, height }, y: edge + (room - height) / 2 });
+      };
+      openers.forEach((node, i) => {
+        if (!node) return;
+        place(node.dataset.imgTop, top, i ? breaks[i - 1].start - top : 0);
+        place(node.dataset.imgBottom, bottom, (i < breaks.length ? breaks[i].start - top : last) - bottom);
+      });
+      root.style.minHeight = `${last}px`;
+      const edges = [0, ...breaks.map(b => b.start - top), last];
+      const shown = [...root.children].filter(node => node.offsetParent);
+      const cuts = [0, ...breaks.map(b => shown.indexOf(b.node)), shown.length];
+      PAGES.set(root, { top, bottom, list: edges.slice(1).map((to, i) => ({ from: edges[i], to, nodes: shown.slice(cuts[i], cuts[i + 1]) })) });
+      for (const b of breaks) breakMark(root, b.start - top);
+      if (sizes.notes) {
+        const layer = layerOf(root);
+        for (const span of run.spans) {
+          const rows = span.nodes.flatMap(node => sizes.notes.rowsOf(node));
+          if (!rows.length) continue;
+          const box = document.createElement("div");
+          box.className = "doc-pagefoot";
+          box.append(...rows);
+          const wanted = span.start + span.room - span.reserve;
+          box.style.top = `${Math.round(Math.max(wanted, span.end + 2))}px`;
+          layer.append(box);
+        }
+      }
+      Object.assign(root.style, {
+        backgroundImage: layers.map(l => l.image).join(","),
+        backgroundPosition: layers.map(l => `center ${Math.round(l.y)}px`).join(","),
+        backgroundSize: layers.map(l => `${l.size.width}px ${l.size.height}px`).join(","),
+        backgroundRepeat: "no-repeat"
+      });
+    };
+
+    /**
+     * Dấu cách cuối dòng cuối của đoạn căn giữa/căn phải không được tính vào độ rộng khi căn: đo bề rộng chúng rồi trừ lại bằng một phần tử ::after rộng âm.
+     */
+    const trailing = node => {
+      const texts = [];
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let t = walker.nextNode(); t; t = walker.nextNode()) texts.push(t);
+      let first = null;
+      let last = null;
+      for (let i = texts.length - 1; i >= 0; i--) {
+        const text = texts[i].data;
+        const k = text.length - text.replace(/[ \u00a0\t]+$/, "").length;
+        if (!k) break;
+        last ??= texts[i];
+        first = [texts[i], text.length - k];
+        if (k < text.length) break;
+      }
+      if (!first) return 0;
+      const range = document.createRange();
+      range.setStart(first[0], first[1]);
+      range.setEnd(last, last.length);
+      const rects = range.getClientRects();
+      return rects.length ? rects[rects.length - 1].width : 0;
+    };
+    const trail = root => {
+      for (const node of root.children) {
+        if (node.tagName !== "P" || !node.offsetParent) continue;
+        const align = getComputedStyle(node).textAlign;
+        const centered = align === "center" || align === "right" || align === "end" || align === "-webkit-center";
+        node.removeAttribute("data-trail");
+        node.style.removeProperty("--trail");
+        if (!node.style.length) node.removeAttribute("style");
+        const width = centered ? trailing(node) : 0;
+        if (width > 0) {
+          node.style.setProperty("--trail", `${width}px`);
+          node.setAttribute("data-trail", "1");
+        }
+      }
+    };
+
+    /** Chiều cao vùng chữ của một trang (chiều cao trang trừ lề trên và lề dưới), đúng số mà phân trang dùng. */
+    const room = root => {
+      const css = getComputedStyle(root);
+      return Math.max(pageHeight() - (parseFloat(css.paddingTop) || 0) - (parseFloat(css.paddingBottom) || 0), 100);
+    };
+
+    /** Chú giải cuối trang được vẽ lại mỗi lần phân trang; nếu đang gõ trong một chú giải thì dựng lại xong phải đặt con trỏ về đúng chỗ. */
+    const noteCaret = root => {
+      const layer = LAYERS.get(root);
+      const host = document.activeElement?.closest?.(".note-text");
+      if (!layer || !host || !layer.contains(host)) return null;
+      const sel = window.getSelection();
+      const offsetOf = (node, at) => {
+        const range = document.createRange();
+        range.selectNodeContents(host);
+        range.setEnd(node, at);
+        const part = range.cloneContents();
+        return part.textContent.length + part.querySelectorAll("br").length;
+      };
+      let start = 0;
+      let end = 0;
+      if (sel.rangeCount && host.contains(sel.anchorNode) && host.contains(sel.focusNode)) {
+        const range = sel.getRangeAt(0);
+        start = offsetOf(range.startContainer, range.startOffset);
+        end = offsetOf(range.endContainer, range.endOffset);
+      }
+      return { id: host.closest(".note-item")?.dataset.noteId, start, end };
+    };
+    const putNoteCaret = (root, info) => {
+      if (!info?.id) return;
+      const host = LAYERS.get(root)?.querySelector(`.note-item[data-note-id="${CSS.escape(info.id)}"] .note-text`);
+      if (!host) return;
+      host.focus({ preventScroll: true });
+      // Mỗi ký tự chữ tính 1, mỗi <br> tính 1 (đúng cách đếm ở noteCaret).
+      const find = target => {
+        let left = target;
+        let last = null;
+        const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            if (left <= node.length) return [node, left];
+            left -= node.length;
+            last = [node, node.length];
+          } else if (node.nodeName === "BR") {
+            const after = [node.parentNode, Array.prototype.indexOf.call(node.parentNode.childNodes, node) + 1];
+            if (--left <= 0) return after;
+            last = after;
+          }
+        }
+        return last ?? [host, 0];
+      };
+      const from = find(info.start);
+      const to = find(info.end);
+      window.getSelection().setBaseAndExtent(from[0], from[1], to[0], to[1]);
+    };
+
+    const paginate = (root, p) => {
+      const scroll = window.scrollY;
+      const caret = noteCaret(root);
+      LAYERS.get(root)?.replaceChildren();
+      clearPages(root);
+      for (const node of root.querySelectorAll(":scope > [data-centered]")) node.removeAttribute("data-centered");
+      trail(root);
+      const marks = [...root.querySelectorAll("p[data-break]")];
+      for (const node of marks) node.style.paddingTop = "";
+      if (p?.dividers) drawPages(root, p);
+      else if (marks.length) {
+        const height = pageHeight();
+        const top = parseFloat(getComputedStyle(root).paddingTop) || 0;
+        if (height > 100) {
+          for (const node of marks) {
+            if (!node.offsetParent) continue;
+            const y = node.getBoundingClientRect().top - root.getBoundingClientRect().top - top;
+            const rest = ((y % height) + height) % height;
+            if (y >= 1 && rest >= 1) node.style.paddingTop = `${Math.round(height - rest)}px`;
+            if (y >= 1) breakMark(root, node.getBoundingClientRect().top - root.getBoundingClientRect().top + (parseFloat(node.style.paddingTop) || 0));
+          }
+        }
+      }
+      putNoteCaret(root, caret);
+      if (window.scrollY !== scroll) window.scrollTo(window.scrollX, scroll);
+    };
+
+    const safe = fn => (...args) => {
+      try { return fn(...args); } catch (error) { console.warn("DocView lỗi, bỏ qua:", error); }
+    };
+
+    window.DocView = Object.freeze({ dividers: DIVIDERS, notes: safe(notesOf), noteRow, pages: root => PAGES.get(root) ?? null, page: safe(page), label: safe(label), para: safe(para), paginate: safe(paginate), trail: safe(trail), room: safe(room) });
+  })();</script><script>
+(() => {
+
+  const SUN = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>";
+  const MOON = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>";
+  const themeBtn = document.querySelector("[data-toggle-theme]");
+  const KEY = "mixer-html-theme";
+  const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
+  const current = () => document.documentElement.dataset.theme || (dark() ? "dark" : "light");
+  const paintTheme = () => {
+    if (!themeBtn) return;
+    const now = current();
+    const title = now === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối";
+    themeBtn.innerHTML = (now === "dark" ? SUN : MOON);
+    themeBtn.title = title;
+    themeBtn.setAttribute("aria-label", title);
+  };
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch {}
+  paintTheme();
+  if (themeBtn) themeBtn.onclick = () => {
+    const next = current() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(KEY, next); } catch {}
+    paintTheme();
+  };
+
+  const menu = document.querySelector("[data-menu]");
+  const sheet = document.querySelector(".sheet");
+  const doc = document.querySelector(".doc");
+  const readJson = id => { try { return JSON.parse(document.getElementById(id)?.textContent ?? "null"); } catch { return null; } };
+  const pageData = readJson("page-data");
+  const dividerData = readJson("divider-data");
+  const paras = [...doc.children];
+  const parted = paras.some(p => p.hasAttribute("data-split"));
+  const section = [];
+  let at = -1;
+  paras.forEach((p, i) => { if (at < 0 || p.hasAttribute("data-split")) at++; section[i] = at; });
+  const foot = document.querySelector(".nf-foot");
+
+  // Chú giải cuối tài liệu (cuối phần đang xem) hoặc cuối từng trang: cuối trang do DocView vẽ khi phân trang, nên ở đó khung cuối tài liệu để trống.
+  const atPage = () => Boolean(pageData && pageData.notePlace === "page" && pageData.dividers === true);
+  const drawFoot = () => {
+    const shown = atPage() ? [] : (window.DocView?.notes?.(doc) ?? []).filter(n => !n.block?.hasAttribute("data-hide"));
+    foot.hidden = !shown.length;
+    foot.replaceChildren(...shown.map(n => window.DocView.noteRow(n)));
+  };
+  document.querySelector(".main").addEventListener("click", event => {
+    const no = event.target.closest(".note-no");
+    const id = no?.closest(".note-item")?.dataset.noteId;
+    const node = id && doc.querySelector('[data-nid="' + CSS.escape(id) + '"]');
+    if (node) node.scrollIntoView({ block: "center", behavior: "smooth" });
+  });
+
+  // Phân trang: dùng đúng mã DocView của editor (nhúng sẵn trong tệp) nên ảnh phân trang, số trang và ngắt trang giống hệt.
+  const paintDivider = () => {
+    if (!dividerData) return;
+    const color = current() === "dark" ? dividerData.dark : dividerData.light;
+    const svg = dividerData.svg.split(dividerData.light).join(color);
+    document.documentElement.style.setProperty("--divider", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  };
+  const paginate = () => {
+    paintDivider();
+    if (pageData && window.DocView?.paginate) window.DocView.paginate(doc, pageData);
+    else window.DocView?.trail?.(doc);
+  };
+  const repaginate = () => requestAnimationFrame(paginate);
+
+  const show = index => {
+    if (!parted) return;
+    paras.forEach((p, i) => p.toggleAttribute("data-hide", section[i] !== index));
+    drawFoot();
+    paginate();
+  };
+  show(0);
+  drawFoot();
+  paginate();
+  document.fonts?.ready.then(paginate);
+  document.fonts?.addEventListener?.("loadingdone", repaginate);
+  window.addEventListener("resize", repaginate);
+  if (window.ResizeObserver) {
+    let width = 0;
+    new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.width);
+      if (next === width) return;
+      width = next;
+      repaginate();
+    }).observe(doc);
+  }
+  // Số trang lấy màu chữ lúc vẽ nên phải vẽ lại khi đổi giao diện sáng/tối.
+  new MutationObserver(repaginate).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", repaginate);
+
+  const open = on => {
+    sheet.hidden = !on;
+    menu.setAttribute("aria-expanded", String(on));
+    document.documentElement.style.overflow = on ? "hidden" : "";
+    (on ? sheet.querySelector("[data-close]") : menu).focus({ preventScroll: true });
+  };
+  menu.onclick = () => open(sheet.hidden);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !sheet.hidden) open(false);
+  });
+  sheet.addEventListener("click", event => {
+    if (event.target === sheet || event.target.closest("[data-close]")) return open(false);
+    const item = event.target.closest("[data-target]");
+    const target = item && document.getElementById(item.dataset.target);
+    if (!target) return;
+    open(false);
+    show(section[paras.indexOf(target)]);
+    target.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  doc.addEventListener("click", event => {
+    const link = event.target.closest("[data-link]");
+    if (link) window.open(link.dataset.link, "_blank", "noopener,noreferrer");
+  });
+})();
+</script></body></html>
